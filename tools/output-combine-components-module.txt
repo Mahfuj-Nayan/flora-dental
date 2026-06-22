@@ -1,0 +1,769 @@
+/* ===== components/Footer.tsx ===== */
+
+// components/Footer.tsx
+
+import Link from "next/link";
+import { MapPin, Phone, Mail, Stethoscope, Clock, Globe } from "lucide-react";
+import { siteConfig } from "@/lib/data";
+
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Price List", href: "/pricing" },
+  { label: "Contact Us", href: "/contact" },
+  { label: "Book Appointment", href: "/contact" },
+];
+
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-slate-900 dark:bg-slate-950 text-slate-300">
+      {/* Top decorative border */}
+      <div className="h-1 bg-gradient-to-r from-teal-600 via-teal-400 to-teal-600" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+          {/* Brand Column */}
+          <div className="lg:col-span-1">
+            <Link href="/" className="flex items-center gap-2.5 group mb-5">
+              <div className="w-10 h-10 bg-gradient-to-br from-teal-500 to-teal-700 rounded-xl flex items-center justify-center shadow-glow">
+                <Stethoscope className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <p
+                  className="text-white font-bold text-lg leading-none"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  BrightSmile
+                </p>
+                <p className="text-[10px] tracking-widest text-teal-400 uppercase">
+                  Dental
+                </p>
+              </div>
+            </Link>
+            <p className="text-slate-400 text-sm leading-relaxed mb-5">
+              Transforming smiles across Dhaka since 2010. We believe every
+              patient deserves gentle, expert, and compassionate dental care.
+            </p>
+            {/* Social Icons */}
+            <div className="flex gap-3">
+              {[
+                { Icon: Globe, label: "Facebook" },
+                { Icon: Globe, label: "Instagram" },
+                { Icon: Globe, label: "Twitter" },
+              ].map(({ Icon, label }) => (
+                <a
+                  key={label}
+                  href="#"
+                  aria-label={label}
+                  className="w-9 h-9 bg-slate-800 hover:bg-teal-600 rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-all duration-200"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-5">
+              Quick Links
+            </h3>
+            <ul className="space-y-3">
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-slate-400 hover:text-teal-400 text-sm transition-colors duration-200 flex items-center gap-2 group"
+                  >
+                    <span className="w-1 h-1 bg-teal-500 rounded-full group-hover:w-2 transition-all duration-200" />
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Working Hours */}
+          <div>
+            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-5">
+              Working Hours
+            </h3>
+            <ul className="space-y-3">
+              <li className="flex items-start gap-2 text-sm text-slate-400">
+                <Clock className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-slate-300">Sun – Thu</p>
+                  <p>9:00 AM – 8:00 PM</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-2 text-sm text-slate-400">
+                <Clock className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-slate-300">Friday</p>
+                  <p>3:00 PM – 8:00 PM</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-2 text-sm text-slate-400">
+                <Clock className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-slate-300">Saturday</p>
+                  <p>9:00 AM – 6:00 PM</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-5">
+              Contact
+            </h3>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3 text-sm text-slate-400">
+                <MapPin className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                <span>{siteConfig.address}</span>
+              </li>
+              <li>
+                <a
+                  href={`tel:${siteConfig.phone}`}
+                  className="flex items-center gap-3 text-sm text-slate-400 hover:text-teal-400 transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-teal-400 flex-shrink-0" />
+                  {siteConfig.phone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="flex items-center gap-3 text-sm text-slate-400 hover:text-teal-400 transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-teal-400 flex-shrink-0" />
+                  {siteConfig.email}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-slate-500 text-sm">
+            © {currentYear} BrightSmile Dental. All rights reserved.
+          </p>
+          <p className="text-slate-600 text-xs">
+            Crafted with ❤️ for healthier smiles in Dhaka
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+
+/* ===== components/Navbar.tsx ===== */
+
+// components/Navbar.tsx
+
+"use client";
+
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTheme } from "next-themes";
+import { Sun, Moon, Menu, X, Stethoscope } from "lucide-react";
+
+const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Price List", href: "/pricing" },
+  { label: "Contact", href: "/contact" },
+];
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    // Defer setting mounted to avoid synchronous setState inside effect
+    const id = window.setTimeout(() => setMounted(true), 0);
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.clearTimeout(id);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    // Close mobile menu on route change (defer to avoid synchronous setState in effect)
+    const id = window.setTimeout(() => setMobileOpen(false), 0);
+    return () => window.clearTimeout(id);
+  }, [pathname]);
+
+  return (
+    <>
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? "bg-white/90 dark:bg-slate-950/90 backdrop-blur-lg shadow-md border-b border-slate-100 dark:border-slate-800"
+            : "bg-transparent"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-18 py-4">
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <div className="w-9 h-9 bg-gradient-to-br from-teal-500 to-teal-700 rounded-xl flex items-center justify-center shadow-glow group-hover:shadow-glow-lg transition-shadow duration-300">
+                <Stethoscope className="w-5 h-5 text-white" />
+              </div>
+              <div className="leading-tight">
+                <p
+                  className="font-display text-lg font-bold text-slate-900 dark:text-white leading-none"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  BrightSmile
+                </p>
+                <p className="text-[10px] font-medium tracking-widest text-teal-600 dark:text-teal-400 uppercase">
+                  Dental
+                </p>
+              </div>
+            </Link>
+
+            {/* Desktop Nav Links */}
+            <div className="hidden md:flex items-center gap-8">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`nav-link text-sm font-medium transition-colors duration-200 pb-0.5 ${
+                    pathname === link.href
+                      ? "text-teal-600 dark:text-teal-400 active"
+                      : "text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            {/* Right Side Actions */}
+            <div className="flex items-center gap-3">
+              {/* Theme Toggle */}
+              {mounted && (
+                <button
+                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                  className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-teal-900/30 hover:text-teal-600 dark:hover:text-teal-400 transition-all duration-200"
+                  aria-label="Toggle theme"
+                >
+                  {theme === "dark" ? (
+                    <Sun className="w-4 h-4" />
+                  ) : (
+                    <Moon className="w-4 h-4" />
+                  )}
+                </button>
+              )}
+
+              {/* CTA Button (Desktop) */}
+              <Link
+                href="/contact"
+                className="hidden md:inline-flex btn-primary text-sm py-2.5 px-5"
+              >
+                Book Appointment
+              </Link>
+
+              {/* Mobile Menu Toggle */}
+              <button
+                onClick={() => setMobileOpen(!mobileOpen)}
+                className="md:hidden p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-700 transition-colors"
+                aria-label="Toggle menu"
+              >
+                {mobileOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        <div
+          className={`md:hidden transition-all duration-300 ease-in-out overflow-hidden ${
+            mobileOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          }`}
+        >
+          <div className="bg-white/95 dark:bg-slate-950/95 backdrop-blur-lg border-t border-slate-100 dark:border-slate-800 px-4 py-4 flex flex-col gap-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
+                  pathname === link.href
+                    ? "bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400"
+                    : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/contact"
+              className="btn-primary mt-2 justify-center text-sm"
+            >
+              Book Appointment
+            </Link>
+          </div>
+        </div>
+      </nav>
+
+      {/* Spacer for sticky navbar */}
+      <div className="h-[72px]" />
+    </>
+  );
+}
+
+
+/* ===== components/ScrollToTop.tsx ===== */
+
+// components/ScrollToTop.tsx
+
+"use client";
+
+import { useState, useEffect } from "react";
+import { ArrowUp } from "lucide-react";
+
+export default function ScrollToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setVisible(window.scrollY > 400);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <button
+      onClick={scrollToTop}
+      aria-label="Scroll to top"
+      className={`fixed bottom-6 right-6 z-50 w-12 h-12 bg-teal-600 hover:bg-teal-500 text-white rounded-full shadow-glow hover:shadow-glow-lg flex items-center justify-center transition-all duration-300 ${
+        visible
+          ? "opacity-100 translate-y-0 pointer-events-auto"
+          : "opacity-0 translate-y-4 pointer-events-none"
+      }`}
+    >
+      <ArrowUp className="w-5 h-5" />
+    </button>
+  );
+}
+
+
+/* ===== components/SectionHeader.tsx ===== */
+
+// components/SectionHeader.tsx
+
+interface SectionHeaderProps {
+  label?: string;
+  title: string;
+  subtitle?: string;
+  centered?: boolean;
+  light?: boolean;
+}
+
+export default function SectionHeader({
+  label,
+  title,
+  subtitle,
+  centered = true,
+  light = false,
+}: SectionHeaderProps) {
+  return (
+    <div className={centered ? "text-center" : ""}>
+      {label && (
+        <span
+          className={`section-label justify-${centered ? "center" : "start"}`}
+        >
+          <span className="w-6 h-px bg-teal-500" />
+          {label}
+          <span className="w-6 h-px bg-teal-500" />
+        </span>
+      )}
+      <h2 className={`section-title ${light ? "text-white" : ""}`}>{title}</h2>
+      {subtitle && (
+        <p
+          className={`section-subtitle max-w-2xl ${centered ? "mx-auto" : ""} ${light ? "text-slate-300" : ""}`}
+        >
+          {subtitle}
+        </p>
+      )}
+    </div>
+  );
+}
+
+
+/* ===== components/StarRating.tsx ===== */
+
+// components/StarRating.tsx
+
+import { Star } from "lucide-react";
+
+interface StarRatingProps {
+  rating: number;
+  max?: number;
+}
+
+export default function StarRating({ rating, max = 5 }: StarRatingProps) {
+  return (
+    <div className="flex items-center gap-0.5">
+      {Array.from({ length: max }).map((_, i) => (
+        <Star
+          key={i}
+          className={`w-4 h-4 ${i < rating ? "star-filled" : "star-empty"}`}
+        />
+      ))}
+    </div>
+  );
+}
+
+
+/* ===== components/ThemeProvider.tsx ===== */
+
+// components/ThemeProvider.tsx
+
+"use client";
+
+import { ThemeProvider as NextThemesProvider } from "next-themes";
+import type { ThemeProviderProps } from "next-themes";
+
+export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
+  return <NextThemesProvider {...props}>{children}</NextThemesProvider>;
+}
+
+
+/* ===== lib/data.ts ===== */
+
+// lib/data.ts
+
+export const siteConfig = {
+  name: "BrightSmile Dental",
+  tagline: "Where Every Smile Tells a Story",
+  address: "42 Medico Tower, Road 7, Sector 10, Uttara, Dhaka-1230, Bangladesh",
+  phone: "+880 1711-234567",
+  email: "care@brightsmile.com.bd",
+  hours: {
+    weekdays: "Sunday – Thursday: 9:00 AM – 8:00 PM",
+    friday: "Friday: 3:00 PM – 8:00 PM",
+    saturday: "Saturday: 9:00 AM – 6:00 PM",
+  },
+  mapEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3648.4741278764!2d90.39554261493387!3d23.87430518450348!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c5701cb7af75%3A0x2caa44e5dd91fe0e!2sUttara%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd",
+};
+
+// ─── Doctor Data ─────────────────────────────────────────────
+export const doctor = {
+  name: "Dr. Nadia Rahman",
+  title: "BDS, FCPS (Oral & Maxillofacial Surgery)",
+  role: "Lead Consultant & Founder",
+  bio: [
+    "Dr. Nadia Rahman is a distinguished dental surgeon with over 15 years of experience transforming smiles across Bangladesh. A gold medalist from Dhaka Dental College, she completed her FCPS specialization with distinction and pursued advanced training in implantology and cosmetic dentistry at King's College London.",
+    "Passionate about pain-free dentistry and patient comfort, Dr. Rahman founded BrightSmile Dental in 2010 with a single mission: to bring world-class oral care to Dhaka. She is a fellow of the Bangladesh Dental Society and a visiting lecturer at Dhaka Dental College.",
+  ],
+  qualifications: [
+    "BDS — Dhaka Dental College (Gold Medalist)",
+    "FCPS — Oral & Maxillofacial Surgery",
+    "Advanced Implantology — King's College London",
+    "Cosmetic Dentistry Certificate — NYU Dental",
+    "Fellow, Bangladesh Dental Society",
+  ],
+  imageUrl:
+    "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80",
+  experience: "15+ Years",
+  patients: "10,000+",
+  awards: "8 Awards",
+};
+
+// ─── Services Data ────────────────────────────────────────────
+export const services = [
+  {
+    id: 1,
+    icon: "Smile",
+    title: "General Dentistry",
+    description:
+      "Comprehensive oral exams, digital X-rays, fillings, and preventive care tailored to keep your smile healthy for a lifetime.",
+    color: "teal",
+  },
+  {
+    id: 2,
+    icon: "Sparkles",
+    title: "Cosmetic Dentistry",
+    description:
+      "Teeth whitening, porcelain veneers, smile makeovers, and bonding to craft the radiant smile you deserve.",
+    color: "blue",
+  },
+  {
+    id: 3,
+    icon: "Activity",
+    title: "Orthodontics",
+    description:
+      "Traditional braces and Invisalign clear aligners for children, teens, and adults seeking straighter smiles.",
+    color: "indigo",
+  },
+  {
+    id: 4,
+    icon: "Shield",
+    title: "Oral Surgery",
+    description:
+      "Expert wisdom tooth extraction, implant placement, and other surgical procedures with gentle precision.",
+    color: "cyan",
+  },
+  {
+    id: 5,
+    icon: "Heart",
+    title: "Pediatric Dentistry",
+    description:
+      "Kid-friendly, fear-free dental visits designed to build positive oral health habits from the very first tooth.",
+    color: "rose",
+  },
+  {
+    id: 6,
+    icon: "Zap",
+    title: "Emergency Care",
+    description:
+      "Same-day appointments for dental emergencies — toothaches, broken teeth, and trauma treated with urgency.",
+    color: "amber",
+  },
+];
+
+// ─── Technology & Instruments ─────────────────────────────────
+export const technologies = [
+  {
+    id: 1,
+    icon: "ScanLine",
+    title: "Digital X-Rays",
+    description:
+      "90% less radiation than traditional film. Instant, high-definition imaging for precise diagnosis.",
+  },
+  {
+    id: 2,
+    icon: "Zap",
+    title: "Laser Dentistry",
+    description:
+      "Minimally invasive soft-tissue procedures with faster healing, less pain, and no sutures.",
+  },
+  {
+    id: 3,
+    icon: "Camera",
+    title: "Intraoral Cameras",
+    description:
+      "Tiny HD cameras let you see exactly what your dentist sees — transparency in every diagnosis.",
+  },
+  {
+    id: 4,
+    icon: "Cpu",
+    title: "CAD/CAM Crowns",
+    description:
+      "Same-day ceramic crowns designed, milled, and placed in a single visit using 3D technology.",
+  },
+  {
+    id: 5,
+    icon: "Wind",
+    title: "Air Abrasion",
+    description:
+      "Drill-free micro-decay removal using a stream of alumina particles — no needle, no noise.",
+  },
+  {
+    id: 6,
+    icon: "Shield",
+    title: "Sterilization Suite",
+    description:
+      "Hospital-grade autoclave sterilization and disposable barriers for your absolute safety.",
+  },
+];
+
+// ─── Pricing Data ─────────────────────────────────────────────
+export const pricingCategories = [
+  {
+    category: "Consultation & Examination",
+    items: [
+      {
+        service: "Initial Consultation & Oral Exam",
+        price: 500,
+        note: "Includes basic X-ray",
+      },
+      { service: "Follow-up Consultation", price: 300, note: "" },
+      { service: "Full Mouth Digital X-Ray (OPG)", price: 1200, note: "" },
+      { service: "Intraoral X-Ray (Per Film)", price: 200, note: "" },
+    ],
+  },
+  {
+    category: "Preventive Care & Cleaning",
+    items: [
+      {
+        service: "Professional Teeth Cleaning (Scaling)",
+        price: 1500,
+        note: "Ultrasonic + hand scaling",
+      },
+      { service: "Polishing & Stain Removal", price: 800, note: "" },
+      { service: "Fluoride Treatment", price: 600, note: "Per arch" },
+      { service: "Pit & Fissure Sealants", price: 700, note: "Per tooth" },
+    ],
+  },
+  {
+    category: "Restorative Dentistry",
+    items: [
+      {
+        service: "Composite (Tooth-Coloured) Filling",
+        price: 2000,
+        note: "Per tooth, any surface",
+      },
+      { service: "GIC Filling", price: 1200, note: "Per tooth" },
+      {
+        service: "Root Canal Treatment (Anterior)",
+        price: 6000,
+        note: "Per tooth",
+      },
+      {
+        service: "Root Canal Treatment (Posterior)",
+        price: 9000,
+        note: "Per tooth",
+      },
+      {
+        service: "Porcelain-Fused-to-Metal Crown",
+        price: 8000,
+        note: "Per unit",
+      },
+      {
+        service: "Full Ceramic (Zirconia) Crown",
+        price: 14000,
+        note: "Per unit",
+      },
+    ],
+  },
+  {
+    category: "Cosmetic Dentistry",
+    items: [
+      {
+        service: "In-Office Teeth Whitening",
+        price: 8000,
+        note: "Both arches",
+      },
+      {
+        service: "Take-Home Whitening Kit",
+        price: 4500,
+        note: "Includes custom trays",
+      },
+      { service: "Porcelain Veneer", price: 15000, note: "Per tooth" },
+      { service: "Composite Bonding / Veneer", price: 5000, note: "Per tooth" },
+      {
+        service: "Smile Makeover Consultation",
+        price: 1000,
+        note: "Applied to treatment",
+      },
+    ],
+  },
+  {
+    category: "Orthodontics",
+    items: [
+      {
+        service: "Traditional Metal Braces",
+        price: 45000,
+        note: "Full treatment",
+      },
+      {
+        service: "Ceramic (Clear) Braces",
+        price: 60000,
+        note: "Full treatment",
+      },
+      {
+        service: "Invisalign Clear Aligners",
+        price: 95000,
+        note: "Starts from",
+      },
+      { service: "Retainer (Single Arch)", price: 3500, note: "" },
+    ],
+  },
+  {
+    category: "Oral Surgery & Implants",
+    items: [
+      { service: "Simple Tooth Extraction", price: 1500, note: "" },
+      {
+        service: "Surgical / Wisdom Tooth Extraction",
+        price: 5000,
+        note: "Per tooth",
+      },
+      {
+        service: "Dental Implant (Titanium Post)",
+        price: 35000,
+        note: "Excludes crown",
+      },
+      { service: "Implant Crown (Zirconia)", price: 18000, note: "Per unit" },
+    ],
+  },
+];
+
+// ─── Reviews / Testimonials ───────────────────────────────────
+export const reviews = [
+  {
+    id: 1,
+    name: "Fatema Begum",
+    role: "Teacher, Mirpur",
+    rating: 5,
+    text: "Dr. Nadia is nothing short of a miracle worker. I had severe dental anxiety for years and avoided the dentist entirely. From the first consultation, her team made me feel so at ease. My root canal was genuinely painless. BrightSmile has changed my life.",
+    avatar: "FB",
+    date: "March 2024",
+  },
+  {
+    id: 2,
+    name: "Rafiqul Islam",
+    role: "Software Engineer, Uttara",
+    rating: 5,
+    text: "Got Invisalign done here and the results are phenomenal. The whole process took 14 months and the team's communication was stellar throughout. My smile looks incredible and I couldn't be happier with the investment.",
+    avatar: "RI",
+    date: "February 2024",
+  },
+  {
+    id: 3,
+    name: "Sabrina Chowdhury",
+    role: "Homemaker, Gulshan",
+    rating: 5,
+    text: "Brought my 7-year-old here who was terrified of dentists. The staff was so patient and playful with him — by the end he was laughing. The clinic is spotlessly clean and modern. Highly recommend the pediatric services!",
+    avatar: "SC",
+    date: "January 2024",
+  },
+  {
+    id: 4,
+    name: "Tariq Hossain",
+    role: "Businessman, Dhanmondi",
+    rating: 5,
+    text: "Had 6 zirconia crowns done as part of a full smile makeover. Absolutely professional service, incredibly natural-looking results. Dr. Rahman pays attention to the finest details. Worth every taka — I smile with total confidence now.",
+    avatar: "TH",
+    date: "December 2023",
+  },
+  {
+    id: 5,
+    name: "Nusrat Jahan",
+    role: "Doctor, Banani",
+    rating: 5,
+    text: "As a medical professional myself, I evaluate clinics critically. BrightSmile meets and exceeds international sterilization standards. The digital X-ray equipment is state-of-the-art and the team's clinical knowledge is impressive.",
+    avatar: "NJ",
+    date: "November 2023",
+  },
+  {
+    id: 6,
+    name: "Karim Uddin",
+    role: "University Student, Gazipur",
+    rating: 4,
+    text: "Got teeth whitening done before my graduation. The results were amazing — multiple shades whiter in just one session. Very affordable compared to other clinics in Dhaka. Will definitely be coming back for regular cleanings.",
+    avatar: "KU",
+    date: "October 2023",
+  },
+];
