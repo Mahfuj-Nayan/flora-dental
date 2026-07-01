@@ -7,7 +7,7 @@ import SectionHeader from "@/components/SectionHeader";
 
 export default function ReviewsSection() {
   return (
-    <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-950 tooth-bg">
+    <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-950">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <SectionHeader

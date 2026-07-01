@@ -13,7 +13,7 @@ const trustPoints = [
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden tooth-bg">
+    <section className=" relative min-h-[90vh] flex items-center overflow-hidden">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-teal-50 via-slate-50 to-blue-50 dark:from-slate-950 dark:via-slate-900 dark:to-teal-950/30" />
 
@@ -21,7 +21,7 @@ export default function HeroSection() {
       <div className="absolute top-20 right-0 w-[600px] h-[600px] bg-teal-400/10 dark:bg-teal-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-400/10 dark:bg-blue-700/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-12 pb-12 sm:pb-16 lg:pb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         {/* Left Content */}
         <div>
           {/* Badge */}
@@ -32,7 +32,7 @@ export default function HeroSection() {
 
           {/* Main Heading */}
           <h1
-            className="text-5xl sm:text-6xl lg:text-7xl leading-[1.1] text-slate-900 dark:text-white mb-6 sm:mb-8 animate-on-load stagger-1"
+            className="text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-slate-900 dark:text-white mb-6 sm:mb-8 animate-on-load stagger-1"
             style={{ fontFamily: "var(--font-display)" }}
           >
             Where Every <span className="gradient-text">Smile</span> Tells a
