@@ -11,9 +11,9 @@ const stats = [
 
 export default function StatsStrip() {
   return (
-    <section className="bg-gradient-to-r from-teal-600 to-teal-700 dark:from-teal-800 dark:to-slate-900 py-12 sm:py-16 relative overflow-hidden">
-      {/* Background pattern */}
-      <div className="absolute inset-0 tooth-bg opacity-20" />
+    <section className="bg-gradient-to-br from-teal-700 to-teal-900 py-12 sm:py-16 relative overflow-hidden">
+      {/* Decorative blobs */}
+      <div className="absolute bottom-0 left-0 w-64 h-64 bg-teal-400/20 rounded-full blur-3xl" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-12">

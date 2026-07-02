@@ -45,7 +45,7 @@ const selectedModules = [
 
   // "src/features/orders",
   // "src/features/analytics",
-  // "app",
+  "app",
   "components",
   "lib",
 ];
