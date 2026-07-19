@@ -1,6 +1,6 @@
 /* ===== components/home/LocationSection.tsx ===== */
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { MapPin, Phone, Clock, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/data";
 import SectionHeader from "@/components/SectionHeader";

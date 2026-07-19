@@ -1,6 +1,6 @@
 /* ===== components/home/HeroSection.tsx ===== */
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight, ChevronRight, Star, Clock, Users } from "lucide-react";
 import { CheckCircle2 } from "lucide-react";
 

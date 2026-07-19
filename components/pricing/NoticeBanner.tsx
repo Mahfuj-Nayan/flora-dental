@@ -1,6 +1,6 @@
 /* ===== components/pricing/NoticeBanner.tsx ===== */
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Info } from "lucide-react";
 
 export default function NoticeBanner() {

@@ -1,6 +1,6 @@
 // components/Footer.tsx
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { MapPin, Phone, Mail, Stethoscope, Clock, Globe } from "lucide-react";
 import { siteConfig } from "@/lib/data";
 
