@@ -21,9 +21,9 @@ export default function SectionHeader({
         <span
           className={`section-label justify-${centered ? "center" : "start"}`}
         >
-          <span className="w-6 h-px bg-teal-500" />
+          <span className="w-6 h-px bg-primary-brand" />
           {label}
-          <span className="w-6 h-px bg-teal-500" />
+          <span className="w-6 h-px bg-primary-brand" />
         </span>
       )}
       <h2 className={`section-title ${light ? "text-white" : ""}`}>{title}</h2>

@@ -1,7 +1,9 @@
 /* ===== components/services/HeroSection.tsx ===== */
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
+import { buttonVariants } from "../ui/button";
 
 export default function ServicesHeroSection() {
   return (
@@ -34,12 +36,25 @@ export default function ServicesHeroSection() {
         </p>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-          <Link href="/contact" className="btn-primary justify-center">
+        <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+          <Link
+            href="/contact"
+            className={cn(
+              buttonVariants({ variant: "btn-primary", size: "pill" }),
+              "group justify-center gap-2",
+            )}
+          >
             Book Appointment
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
-          <Link href="/pricing" className="btn-secondary justify-center">
+
+          <Link
+            href="/pricing"
+            className={cn(
+              buttonVariants({ variant: "outline-custom", size: "pill" }),
+              "justify-center",
+            )}
+          >
             View Price List
           </Link>
         </div>

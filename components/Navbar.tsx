@@ -3,10 +3,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Menu, X, Stethoscope } from "lucide-react";
+import { Button, buttonVariants } from "./ui/button";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -105,7 +107,10 @@ export default function Navbar() {
               {/* CTA Button (Desktop) */}
               <Link
                 href="/contact"
-                className="hidden md:inline-flex btn-primary text-sm py-2.5 px-5"
+                className={cn(
+                  buttonVariants({ variant: "outline-custom" }),
+                  "hidden md:inline-flex h-auto px-5 py-2.5 rounded-2xl border-2 border-primary-brand text-primary-brand hover:bg-primary-brand hover:text-white",
+                )}
               >
                 Book Appointment
               </Link>

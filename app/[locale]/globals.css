@@ -13,6 +13,28 @@
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
     Cantarell, sans-serif;
+
+  /* --- NEW SEMANTIC COLORS --- */
+  --color-background: var(--background);
+
+  --color-foreground: var(--foreground);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-text-label: var(--text-label);
+
+  --color-primary-brand: var(--primary-brand);
+  --color-primary-light: var(--primary-light);
+
+  --color-surface-glass: var(--surface-glass);
+
+  /* Updated generic border names and hover state */
+  --color-border-outline: var(--border-outline);
+  --color-border-hover: var(--border-hover);
+  --color-border-glass: var(--border-glass);
+
+  --color-hero-start: var(--hero-start);
+  --color-hero-mid: var(--hero-mid);
+  --color-hero-end: var(--hero-end);
 }
 
 /* =========================================================
@@ -20,12 +42,72 @@
 ========================================================= */
 
 @layer base {
+  :root {
+    /* Base */
+    --background: var(--color-white);
+
+    /* Text Colors */
+    --foreground: var(--color-slate-900);
+    --foreground-subtle: var(--color-slate-700);
+    --foreground-muted: var(--color-slate-600);
+    --text-label: var(--color-cyan-600);
+
+    /* Brand Colors */
+    --primary-brand: var(--color-cyan-600);
+    --primary-light: var(--color-cyan-100);
+
+    /* Backgrounds & Borders */
+    --surface-glass: rgb(255 255 255 / 0.8);
+
+    /* Mapped borders to slate-300 for standard outlines */
+    --border-outline: var(--color-slate-300);
+    /* Hover automatically uses the primary brand color */
+    --border-hover: var(--primary-brand);
+
+    --border-glass: var(--color-slate-300);
+
+    /* Hero Gradients */
+    --hero-start: var(--color-slate-50);
+    --hero-mid: var(--color-cyan-50);
+    --hero-end: var(--color-blue-50);
+  }
+
+  .dark {
+    /* Base */
+    --background: var(--color-slate-950);
+
+    /* Text Colors */
+    --foreground: var(--color-white);
+    --foreground-subtle: var(--color-slate-200);
+    --foreground-muted: var(--color-slate-400);
+    --text-label: var(--color-cyan-400);
+
+    /* Brand Colors */
+    --primary-brand: var(--color-cyan-500);
+    --primary-light: rgb(6 182 212 / 0.1);
+
+    /* Backgrounds & Borders */
+    --surface-glass: rgb(15 23 42 / 0.7);
+
+    /* Mapped borders to slate-700 for dark mode outlines */
+    --border-outline: var(--color-slate-700);
+    /* Inherits dark mode primary brand (cyan-400) */
+    --border-hover: var(--primary-brand);
+
+    --border-glass: var(--color-slate-700);
+
+    /* Hero Gradients */
+    --hero-start: var(--color-slate-950);
+    --hero-mid: var(--color-slate-900);
+    --hero-end: rgb(4 47 46 / 0.4);
+  }
+
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300;
+    @apply bg-background text-foreground transition-colors duration-300;
     font-family: var(--font-sans);
   }
 
@@ -76,15 +158,15 @@
   }
 
   .section-label {
-    @apply mb-4 inline-flex items-center gap-4 text-xs font-semibold uppercase tracking-widest text-teal-600 dark:text-teal-400 sm:mb-6;
+    @apply mb-4 inline-flex items-center gap-4 text-xs font-semibold uppercase tracking-widest text-text-label sm:mb-6;
   }
 
   .section-title {
-    @apply mb-4 text-3xl font-bold leading-tight text-slate-900 dark:text-white sm:mb-6 sm:text-4xl lg:text-5xl;
+    @apply mb-4 text-3xl font-bold leading-tight text-foreground sm:mb-6 sm:text-4xl lg:text-5xl;
   }
 
   .section-subtitle {
-    @apply text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg;
+    @apply text-base leading-relaxed text-foreground-muted sm:text-lg;
   }
 
   .card {
@@ -97,14 +179,6 @@
 
   .card-hover {
     @apply hover:scale-[1.02] hover:border-teal-200 hover:shadow-lg dark:hover:border-teal-700/50;
-  }
-
-  .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-teal-600 to-teal-700 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:from-teal-700 hover:to-teal-800 hover:shadow-xl active:translate-y-0 sm:px-8 sm:py-4;
-  }
-
-  .btn-secondary {
-    @apply inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-6 py-3 font-semibold text-slate-800 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-200 hover:shadow-lg active:translate-y-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:px-8 sm:py-4;
   }
 
   .star-filled {
@@ -120,7 +194,7 @@
   }
 
   .nav-link {
-    @apply relative text-slate-600 transition-colors duration-200 dark:text-slate-300;
+    @apply relative text-foreground-muted transition-colors duration-200;
   }
 
   .nav-link::after {

@@ -7,6 +7,7 @@ import WhyChooseUs from "@/components/home/WhyChooseUs";
 import ReviewsSection from "@/components/home/ReviewsSection";
 import LocationSection from "@/components/home/LocationSection";
 import CTABanner from "@/components/home/CTABanner";
+import ServicesSection from "@/components/home/ServicesSection";
 
 export const metadata: Metadata = {
   title: "BrightSmile Dental — World-Class Dental Care in Dhaka",
@@ -20,7 +21,8 @@ export default function HomePage() {
       <HeroSection />
       <StatsStrip />
       <WhyChooseUs />
-      <ReviewsSection />
+      {/* <ReviewsSection /> */}
+      <ServicesSection />
       <LocationSection />
       <CTABanner />
     </>

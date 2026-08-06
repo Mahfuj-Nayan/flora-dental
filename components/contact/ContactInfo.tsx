@@ -1,6 +1,6 @@
 /* ===== components/contact/ContactInfo.tsx ===== */
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { siteConfig } from "@/lib/data";
 
