@@ -4,6 +4,7 @@
 
 import { useState, FormEvent } from "react";
 import { MessageSquare, Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { Button } from "../ui/button";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -215,23 +216,25 @@ export default function ContactForm() {
         </p>
 
         {/* Submit Button */}
-        <button
+        <Button
           type="submit"
+          variant="btn-primary"
+          size="pill"
           disabled={formState === "submitting"}
-          className="btn-primary w-full justify-center disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0 transition-all duration-300"
+          className="w-full duration-300 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
         >
           {formState === "submitting" ? (
             <>
-              <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
               Sending Message...
             </>
           ) : (
             <>
-              <Send className="w-4 h-4" />
+              <Send className="h-4 w-4 mr-2" />
               Send Message
             </>
           )}
-        </button>
+        </Button>
       </form>
     </div>
   );
