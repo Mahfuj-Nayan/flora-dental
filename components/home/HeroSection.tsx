@@ -108,7 +108,7 @@ export default function HeroSection() {
                   transition={{ delay: i * 0.2 }}
                   className="flex flex-col items-center text-center space-y-2"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-light text-primary-brand">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-100 dark:bg-cyan-900 text-primary-brand">
                     <benefit.icon className="h-6 w-6" />
                   </div>
                   <h3 className="font-semibold text-sm text-foreground">

@@ -16,6 +16,7 @@
 
   /* --- NEW SEMANTIC COLORS --- */
   --color-background: var(--background);
+  --color-background1: var(--background1);
 
   --color-foreground: var(--foreground);
   --color-foreground-subtle: var(--foreground-subtle);
@@ -24,6 +25,10 @@
 
   --color-primary-brand: var(--primary-brand);
   --color-primary-light: var(--primary-light);
+
+  --color-banner-start: var(--banner-start);
+  --color-banner-via: var(--banner-via);
+  --color-banner-end: var(--banner-end);
 
   --color-surface-glass: var(--surface-glass);
 
@@ -35,6 +40,9 @@
   --color-hero-start: var(--hero-start);
   --color-hero-mid: var(--hero-mid);
   --color-hero-end: var(--hero-end);
+
+  --color-card-background: var(--card-background);
+  --color-card-background-hover: var(--card-background-hover);
 }
 
 /* =========================================================
@@ -45,6 +53,7 @@
   :root {
     /* Base */
     --background: var(--color-white);
+    --background1: var(--color-slate-100);
 
     /* Text Colors */
     --foreground: var(--color-slate-900);
@@ -54,7 +63,12 @@
 
     /* Brand Colors */
     --primary-brand: var(--color-cyan-600);
-    --primary-light: var(--color-cyan-100);
+    --primary-light: var(--color-cyan-400);
+
+    /* Banner colors */
+    --banner-start: var(--color-cyan-800);
+    --banner-via: var(--color-cyan-700);
+    --banner-end: var(--color-cyan-800);
 
     /* Backgrounds & Borders */
     --surface-glass: rgb(255 255 255 / 0.8);
@@ -70,12 +84,16 @@
     --hero-start: var(--color-slate-50);
     --hero-mid: var(--color-cyan-50);
     --hero-end: var(--color-blue-50);
+
+    /* Card backgrounds */
+    --card-background: var(--color-slate-50);
+    --card-background-hover: var(--color-slate-100);
   }
 
   .dark {
     /* Base */
     --background: var(--color-slate-950);
-
+    --background1: var(--color-slate-900);
     /* Text Colors */
     --foreground: var(--color-white);
     --foreground-subtle: var(--color-slate-200);
@@ -84,7 +102,12 @@
 
     /* Brand Colors */
     --primary-brand: var(--color-cyan-500);
-    --primary-light: rgb(6 182 212 / 0.1);
+    --primary-light: var(--color-cyan-500);
+
+    /* Banner colors */
+    --banner-start: var(--color-cyan-900);
+    --banner-via: var(--color-cyan-800);
+    --banner-end: var(--color-cyan-900);
 
     /* Backgrounds & Borders */
     --surface-glass: rgb(15 23 42 / 0.7);
@@ -100,6 +123,10 @@
     --hero-start: var(--color-slate-950);
     --hero-mid: var(--color-slate-900);
     --hero-end: rgb(4 47 46 / 0.4);
+
+    /* Card backgrounds */
+    --card-background: var(--color-slate-950);
+    --card-background-hover: var(--color-slate-900);
   }
 
   html {
@@ -113,10 +140,6 @@
 
   *:focus-visible {
     @apply outline-2 outline-offset-2 outline-teal-500;
-  }
-
-  ::selection {
-    @apply bg-teal-100 text-slate-900 dark:bg-teal-900/50 dark:text-white;
   }
 
   /* Scrollbar */
@@ -199,7 +222,7 @@
 
   .nav-link::after {
     content: "";
-    @apply absolute bottom-0 left-0 h-0.5 w-0 bg-teal-600 transition-all duration-300 dark:bg-teal-400;
+    @apply absolute bottom-0 left-0 h-0.5 w-0 bg-primary-brand transition-all duration-300;
   }
 
   .nav-link:hover::after,

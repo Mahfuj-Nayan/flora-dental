@@ -18,14 +18,14 @@ export default function Footer() {
   return (
     <footer className="bg-slate-900 dark:bg-slate-950 text-slate-300">
       {/* Top decorative border */}
-      <div className="h-1 bg-gradient-to-r from-teal-600 via-teal-400 to-teal-600" />
+      <div className="h-1 bg-primary-brand" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2.5 group mb-5">
-              <div className="w-10 h-10 bg-gradient-to-br from-teal-500 to-teal-700 rounded-xl flex items-center justify-center shadow-glow">
+              <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-cyan-700 rounded-xl flex items-center justify-center shadow-glow">
                 <Stethoscope className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -55,7 +55,7 @@ export default function Footer() {
                   key={label}
                   href="#"
                   aria-label={label}
-                  className="w-9 h-9 bg-slate-800 hover:bg-teal-600 rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-all duration-200"
+                  className="w-9 h-9 bg-slate-800 hover:bg-primary-brand rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-all duration-200"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
@@ -73,9 +73,9 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-slate-400 hover:text-teal-400 text-sm transition-colors duration-200 flex items-center gap-2 group"
+                    className="text-slate-400 hover:text-primary-light text-sm transition-colors duration-200 flex items-center gap-2 group"
                   >
-                    <span className="w-1 h-1 bg-teal-500 rounded-full group-hover:w-2 transition-all duration-200" />
+                    <span className="w-1 h-1 bg-primary-light rounded-full group-hover:w-2 transition-all duration-200" />
                     {link.label}
                   </Link>
                 </li>
@@ -90,21 +90,21 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-2 text-sm text-slate-400">
-                <Clock className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                <Clock className="w-4 h-4 text-primary-light mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-slate-300">Sun – Thu</p>
                   <p>9:00 AM – 8:00 PM</p>
                 </div>
               </li>
               <li className="flex items-start gap-2 text-sm text-slate-400">
-                <Clock className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                <Clock className="w-4 h-4 text-primary-light mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-slate-300">Friday</p>
                   <p>3:00 PM – 8:00 PM</p>
                 </div>
               </li>
               <li className="flex items-start gap-2 text-sm text-slate-400">
-                <Clock className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                <Clock className="w-4 h-4 text-primary-light mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-slate-300">Saturday</p>
                   <p>9:00 AM – 6:00 PM</p>
@@ -120,24 +120,24 @@ export default function Footer() {
             </h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-sm text-slate-400">
-                <MapPin className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                <MapPin className="w-4 h-4 text-primary-light mt-0.5 flex-shrink-0" />
                 <span>{siteConfig.address}</span>
               </li>
               <li>
                 <a
                   href={`tel:${siteConfig.phone}`}
-                  className="flex items-center gap-3 text-sm text-slate-400 hover:text-teal-400 transition-colors"
+                  className="flex items-center gap-3 text-sm text-slate-400 hover:text-primary-light transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-teal-400 flex-shrink-0" />
+                  <Phone className="w-4 h-4 text-primary-light flex-shrink-0" />
                   {siteConfig.phone}
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="flex items-center gap-3 text-sm text-slate-400 hover:text-teal-400 transition-colors"
+                  className="flex items-center gap-3 text-sm text-slate-400 hover:text-primary-light transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-teal-400 flex-shrink-0" />
+                  <Mail className="w-4 h-4 text-primary-light flex-shrink-0" />
                   {siteConfig.email}
                 </a>
               </li>

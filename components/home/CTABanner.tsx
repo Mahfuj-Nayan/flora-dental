@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function CTABanner() {
   return (
-    <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-teal-700 to-teal-800 dark:from-teal-800 dark:to-slate-900 relative overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-l from-banner-start via-banner-via to-banner-end relative overflow-hidden">
       {/* Background pattern */}
 
       {/* Decorative blobs */}

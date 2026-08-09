@@ -54,17 +54,17 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-18 py-4">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 bg-gradient-to-br from-teal-500 to-teal-700 rounded-xl flex items-center justify-center shadow-glow group-hover:shadow-glow-lg transition-shadow duration-300">
+              <div className="w-9 h-9 bg-gradient-to-br from-cyan-500 to-cyan-700 rounded-xl flex items-center justify-center shadow-glow group-hover:shadow-glow-lg transition-shadow duration-300">
                 <Stethoscope className="w-5 h-5 text-white" />
               </div>
               <div className="leading-tight">
                 <p
-                  className="font-display text-lg font-bold text-slate-900 dark:text-white leading-none"
+                  className="font-display text-lg font-bold text-foreground leading-none"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   BrightSmile
                 </p>
-                <p className="text-[10px] font-medium tracking-widest text-teal-600 dark:text-teal-400 uppercase">
+                <p className="text-[10px] font-medium tracking-widest text-primary-brand uppercase">
                   Dental
                 </p>
               </div>
@@ -76,10 +76,10 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`nav-link text-sm font-medium transition-colors duration-200 pb-0.5 ${
+                  className={`nav-link text-[15px] transition-colors duration-200 pb-0.5 ${
                     pathname === link.href
-                      ? "text-teal-600 dark:text-teal-400 active"
-                      : "text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400"
+                      ? "text-primary-brand active"
+                      : "text-muted-foreground hover:text-primary-brand"
                   }`}
                 >
                   {link.label}
@@ -93,7 +93,7 @@ export default function Navbar() {
               {mounted && (
                 <button
                   onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                  className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-teal-900/30 hover:text-teal-600 dark:hover:text-teal-400 transition-all duration-200"
+                  className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary-brand dark:hover:bg-primary-light hover:text-white transition-all duration-200"
                   aria-label="Toggle theme"
                 >
                   {theme === "dark" ? (
@@ -118,7 +118,7 @@ export default function Navbar() {
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="md:hidden p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-700 transition-colors"
+                className="md:hidden p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary-brand hover:text-white transition-all duration-200"
                 aria-label="Toggle menu"
               >
                 {mobileOpen ? (
@@ -144,7 +144,7 @@ export default function Navbar() {
                 href={link.href}
                 className={`px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
                   pathname === link.href
-                    ? "bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400"
+                    ? "bg-primary-brand dark:bg-primary-light text-white"
                     : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                 }`}
               >

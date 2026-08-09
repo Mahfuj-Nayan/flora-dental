@@ -67,7 +67,7 @@ export default function ServicesSection() {
   }, []);
 
   return (
-    <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-950 overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-background1 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <SectionHeader
           label="Our Services"
@@ -106,7 +106,7 @@ export default function ServicesSection() {
                             : "0%",
                       scale: isCurrent ? 1 : isPrev || isNext ? 0.6 : 0.5,
                       zIndex: isCurrent ? 30 : isPrev || isNext ? 20 : 10,
-                      opacity: isCurrent ? 1 : isHidden ? 0 : 0.3,
+                      opacity: isCurrent ? 1 : isHidden ? 0 : 0.4,
                       boxShadow: isCurrent
                         ? "0 25px 50px -12px rgb(0 0 0 / 0.25)"
                         : "0 4px 6px -1px rgb(0 0 0 / 0.1)",
@@ -141,7 +141,7 @@ export default function ServicesSection() {
             </div>
 
             <div className="mt-14 text-center">
-              <span className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-teal-600 dark:text-teal-400 group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors">
+              <span className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-foreground-muted group-hover:text-primary-brand">
                 Explore all treatments
                 <svg
                   className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"

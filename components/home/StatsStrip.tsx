@@ -11,7 +11,7 @@ const stats = [
 
 export default function StatsStrip() {
   return (
-    <section className="bg-gradient-to-br from-teal-700 to-teal-900 py-12 sm:py-16 relative overflow-hidden">
+    <section className="bg-gradient-to-br from-banner-start via-banner-via to-banner-end py-12 sm:py-16 relative overflow-hidden">
       {/* Decorative blobs */}
       <div className="absolute bottom-0 left-0 w-64 h-64 bg-teal-400/20 rounded-full blur-3xl" />
 
