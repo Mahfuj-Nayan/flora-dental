@@ -1,1 +1,217 @@
-{}
+{
+  "Navbar": {
+    "navLinks": {
+      "home": "Home",
+      "services": "Services",
+      "priceList": "Price List",
+      "contact": "Contact"
+    },
+    "brand": {
+      "title": "Flora",
+      "subtitle": "Advance Dental"
+    },
+    "buttons": {
+      "bookAppointment": "Book Appointment"
+    },
+    "accessibility": {
+      "toggleTheme": "Toggle theme",
+      "toggleMenu": "Toggle menu"
+    }
+  },
+  "Footer": {
+    "brand": {
+      "title": "Flora",
+      "subtitle": "Advance Dental",
+      "description": "Transforming smiles across Dhaka since 2010. We believe every patient deserves gentle, expert, and compassionate dental care."
+    },
+    "headers": {
+      "quickLinks": "Quick Links",
+      "workingHours": "Working Hours",
+      "contact": "Contact"
+    },
+    "quickLinks": {
+      "home": "Home",
+      "services": "Services",
+      "priceList": "Price List",
+      "contactUs": "Contact Us",
+      "bookAppointment": "Book Appointment"
+    },
+    "workingHours": {
+      "sunThu": "Sun – Thu",
+      "sunThuTime": "9:00 AM – 8:00 PM",
+      "friday": "Friday",
+      "fridayTime": "3:00 PM – 8:00 PM",
+      "saturday": "Saturday",
+      "saturdayTime": "9:00 AM – 6:00 PM"
+    },
+    "bottomBar": {
+      "copyright": "© {year} Flora Advance Dental. All rights reserved.",
+      "craftedWith": "Crafted by MINayan"
+    },
+    "social": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "twitter": "Twitter"
+    }
+  },
+  "Home": {
+    "CtaBanner": {
+      "title": "Ready for Your Brightest Smile?",
+      "description": "Book your consultation today and take the first step toward the confident, healthy smile you deserve.",
+      "button": "Book Your Consultation"
+    },
+    "Hero": {
+      "title1": "Healthy ",
+      "title2": "Smiles ",
+      "title3": "Stronger You.",
+      "subtitle": "State-of-the-art technology, gentle treatments, and a team that truly cares for your smile.",
+      "buttons": {
+        "bookAppointment": "Book Appointment",
+        "ourServices": "Our Services"
+      },
+      "benefits": {
+        "safeAndSterile": {
+          "title": "Safe & Sterile",
+          "desc": "Your safety is our priority"
+        },
+        "painFree": {
+          "title": "Pain Free",
+          "desc": "Comfortable treatments"
+        },
+        "lastingCare": {
+          "title": "Lasting Care",
+          "desc": "Long-term oral health"
+        }
+      },
+      "anatomy": {
+        "enamel": {
+          "title": "Enamel",
+          "desc": "Protects your tooth from daily wear."
+        },
+        "dentin": {
+          "title": "Dentin",
+          "desc": "Supports enamel and absorbs pressure."
+        },
+        "pulp": {
+          "title": "Pulp",
+          "desc": "Contains nerves and blood vessels that keep it alive."
+        },
+        "root": {
+          "title": "Root",
+          "desc": "Anchors the tooth firmly to the bone."
+        }
+      },
+      "imageAlt": "Tooth",
+      "workingHours": {
+        "openToday": "Open Today",
+        "hours": "9:00 AM – 8:00 PM"
+      }
+    },
+    "Location": {
+      "header": {
+        "label": "Find Us",
+        "title": "Visit Our Clinic",
+        "subtitle": "Conveniently located in Joydebpur, Gazipur — easy to reach from all parts of the city."
+      },
+      "cards": {
+        "address": "Our Address",
+        "phone": "Phone & WhatsApp",
+        "workingHours": {
+          "title": "Working Hours",
+          "content": "Sun–Thu: 9AM–8PM\nFri: 3PM–8PM\nSat: 9AM–6PM"
+        }
+      },
+      "getDirections": "Get Directions",
+      "mapTitle": "Flora Advance Dental Location"
+    },
+    "ServicesSection": {
+      "header": {
+        "label": "Our Services",
+        "title": "Comprehensive Dental Care",
+        "subtitle": "From routine checkups to advanced procedures, explore the specialized treatments we offer to keep your smile healthy."
+      },
+      "services": {
+        "extraction": {
+          "title": "Tooth Extraction",
+          "description": "Painless and safe removal of problematic or wisdom teeth, ensuring a comfortable experience and rapid recovery with our advanced, localized numbing techniques."
+        },
+        "rootCanal": {
+          "title": "Root Canal Therapy",
+          "description": "Expert endodontic treatment designed to save severely infected teeth, utilizing state-of-the-art microscopic technology to ensure precision and long-lasting relief."
+        },
+        "implants": {
+          "title": "Dental Implants",
+          "description": "Permanent, natural-looking replacements for missing teeth. Our custom-milled implants fully restore your confident smile, jawbone health, and chewing functionality."
+        },
+        "whitening": {
+          "title": "Teeth Whitening",
+          "description": "Professional grade whitening treatments for a significantly brighter, more radiant smile. See deeply visible, stain-free results in just one short visit to our clinic."
+        },
+        "cleaning": {
+          "title": "General Cleaning",
+          "description": "Comprehensive oral hygiene, professional plaque and tartar removal, and tailored preventative care instructions to maintain your perfect dental health year-round."
+        }
+      },
+      "exploreAll": "Explore all treatments"
+    },
+    "WhyChooseUs": {
+      "header": {
+        "label": "Why Choose Us",
+        "title": "Experience the BrightSmile Difference",
+        "subtitle": "We combine world-class dental expertise with a patient-first approach to ensure your comfort, health, and confidence."
+      },
+      "features": {
+        "modernClinic": {
+          "title": "Modern Clinic",
+          "desc": "State-of-the-art dental facilities designed specifically for your comfort."
+        },
+        "expertTeam": {
+          "title": "Expert Team",
+          "desc": "Highly qualified professionals dedicated to your long-term oral health."
+        },
+        "support247": {
+          "title": "24/7 Support",
+          "desc": "Round-the-clock emergency assistance when you need it most."
+        },
+        "affordableCost": {
+          "title": "Affordable Cost",
+          "desc": "Transparent pricing and flexible payment plans for all treatments."
+        },
+        "safeAndHygienic": {
+          "title": "Safe & Hygienic",
+          "desc": "Strict sterilization protocols ensuring an absolutely clean environment."
+        },
+        "gentleCare": {
+          "title": "Gentle Care",
+          "desc": "Advanced local anesthesia for a completely painless, anxiety-free visit."
+        },
+        "advancedTech": {
+          "title": "Advanced Tech",
+          "desc": "3D scanning and digital X-rays for highly precise, faster treatments."
+        },
+        "fastBooking": {
+          "title": "Fast Booking",
+          "desc": "Convenient appointment times designed to fit into your busy lifestyle."
+        }
+      }
+    },
+    "StatsStrip": {
+      "happyPatients": {
+        "value": "10,000+",
+        "label": "Happy Patients"
+      },
+      "yearsExperience": {
+        "value": "15+",
+        "label": "Years Experience"
+      },
+      "satisfactionRate": {
+        "value": "98%",
+        "label": "Satisfaction Rate"
+      },
+      "sterilizedSafe": {
+        "value": "100%",
+        "label": "Sterilized & Safe"
+      }
+    }
+  }
+}

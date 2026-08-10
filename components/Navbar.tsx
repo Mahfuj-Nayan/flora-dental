@@ -9,15 +9,17 @@ import { useTheme } from "next-themes";
 import { Sun, Moon, Menu, X, Stethoscope } from "lucide-react";
 import { Button, buttonVariants } from "./ui/button";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Price List", href: "/pricing" },
-  { label: "Contact", href: "/contact" },
+  { translationKey: "home", href: "/" },
+  { translationKey: "services", href: "/services" },
+  { translationKey: "priceList", href: "/pricing" },
+  { translationKey: "contact", href: "/contact" },
 ];
 
 export default function Navbar() {
+  const t = useTranslations("Navbar");
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -54,18 +56,18 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-18 py-4">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 bg-gradient-to-br from-teal-500 to-teal-700 rounded-xl flex items-center justify-center shadow-glow group-hover:shadow-glow-lg transition-shadow duration-300">
+              <div className="w-9 h-9 bg-gradient-to-br from-cyan-500 to-cyan-700 rounded-xl flex items-center justify-center shadow-glow group-hover:shadow-glow-lg transition-shadow duration-300">
                 <Stethoscope className="w-5 h-5 text-white" />
               </div>
               <div className="leading-tight">
                 <p
-                  className="font-display text-lg font-bold text-slate-900 dark:text-white leading-none"
+                  className="font-display text-lg font-bold text-foreground leading-none"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  BrightSmile
+                  {t("brand.title")}
                 </p>
-                <p className="text-[10px] font-medium tracking-widest text-teal-600 dark:text-teal-400 uppercase">
-                  Dental
+                <p className="text-[10px] font-medium tracking-widest text-primary-brand uppercase">
+                  {t("brand.subtitle")}
                 </p>
               </div>
             </Link>
@@ -76,13 +78,13 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`nav-link text-sm font-medium transition-colors duration-200 pb-0.5 ${
+                  className={`nav-link text-[15px] transition-colors duration-200 pb-0.5 ${
                     pathname === link.href
-                      ? "text-teal-600 dark:text-teal-400 active"
-                      : "text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400"
+                      ? "text-primary-brand active"
+                      : "text-muted-foreground hover:text-primary-brand"
                   }`}
                 >
-                  {link.label}
+                  {t(`navLinks.${link.translationKey}`)}
                 </Link>
               ))}
             </div>
@@ -93,8 +95,8 @@ export default function Navbar() {
               {mounted && (
                 <button
                   onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                  className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-teal-900/30 hover:text-teal-600 dark:hover:text-teal-400 transition-all duration-200"
-                  aria-label="Toggle theme"
+                  className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary-brand dark:hover:bg-primary-light hover:text-white transition-all duration-200"
+                  aria-label={t("accessibility.toggleTheme")}
                 >
                   {theme === "dark" ? (
                     <Sun className="w-4 h-4" />
@@ -112,14 +114,14 @@ export default function Navbar() {
                   "hidden md:inline-flex h-auto px-5 py-2.5 rounded-2xl border-2 border-primary-brand text-primary-brand hover:bg-primary-brand hover:text-white",
                 )}
               >
-                Book Appointment
+                {t("buttons.bookAppointment")}
               </Link>
 
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="md:hidden p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-700 transition-colors"
-                aria-label="Toggle menu"
+                className="md:hidden p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary-brand hover:text-white transition-all duration-200"
+                aria-label={t("accessibility.toggleMenu")}
               >
                 {mobileOpen ? (
                   <X className="w-5 h-5" />
@@ -144,11 +146,11 @@ export default function Navbar() {
                 href={link.href}
                 className={`px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
                   pathname === link.href
-                    ? "bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400"
+                    ? "bg-primary-brand dark:bg-primary-light text-white"
                     : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                 }`}
               >
-                {link.label}
+                {t(`navLinks.${link.translationKey}`)}
               </Link>
             ))}
             <Link

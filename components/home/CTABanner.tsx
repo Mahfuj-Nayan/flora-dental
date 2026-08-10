@@ -1,11 +1,14 @@
-/* ===== components/home/CTABanner.tsx ===== */
+"use client";
 
 import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 
 export default function CTABanner() {
+  const t = useTranslations("Home.CtaBanner");
+
   return (
-    <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-teal-700 to-teal-800 dark:from-teal-800 dark:to-slate-900 relative overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-l from-banner-start via-banner-via to-banner-end relative overflow-hidden">
       {/* Background pattern */}
 
       {/* Decorative blobs */}
@@ -18,19 +21,18 @@ export default function CTABanner() {
           className="text-3xl sm:text-4xl lg:text-5xl text-white mb-4 sm:mb-6 leading-tight"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          Ready for Your Brightest Smile?
+          {t("title")}
         </h2>
 
         <p className="text-teal-100 text-base sm:text-lg mb-8 sm:mb-10 leading-relaxed max-w-2xl mx-auto">
-          Book your consultation today and take the first step toward the
-          confident, healthy smile you deserve.
+          {t("description")}
         </p>
 
         <Link
           href="/contact"
           className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white text-teal-700 font-semibold rounded-full shadow-xl hover:bg-teal-50 transition-all duration-300 hover:-translate-y-0.5"
         >
-          Book Your Free Consultation
+          {t("button")}
           <ArrowRight className="w-5 h-5" />
         </Link>
       </div>
