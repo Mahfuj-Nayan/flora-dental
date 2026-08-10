@@ -1,18 +1,26 @@
-// components/Footer.tsx
+"use client";
 
 import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { MapPin, Phone, Mail, Stethoscope, Clock, Globe } from "lucide-react";
 import { siteConfig } from "@/lib/data";
 
 const quickLinks = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Price List", href: "/pricing" },
-  { label: "Contact Us", href: "/contact" },
-  { label: "Book Appointment", href: "/contact" },
+  { translationKey: "quickLinks.home", href: "/" },
+  { translationKey: "quickLinks.services", href: "/services" },
+  { translationKey: "quickLinks.priceList", href: "/pricing" },
+  { translationKey: "quickLinks.contactUs", href: "/contact" },
+  { translationKey: "quickLinks.bookAppointment", href: "/contact" },
+];
+
+const socialLinks = [
+  { Icon: Globe, translationKey: "social.facebook" },
+  { Icon: Globe, translationKey: "social.instagram" },
+  { Icon: Globe, translationKey: "social.twitter" },
 ];
 
 export default function Footer() {
+  const t = useTranslations("Footer");
   const currentYear = new Date().getFullYear();
 
   return (
@@ -33,28 +41,23 @@ export default function Footer() {
                   className="text-white font-bold text-lg leading-none"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  BrightSmile
+                  {t("brand.title")}
                 </p>
-                <p className="text-[10px] tracking-widest text-teal-400 uppercase">
-                  Dental
+                <p className="text-[10px] tracking-widest text-primary-light uppercase">
+                  {t("brand.subtitle")}
                 </p>
               </div>
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-5">
-              Transforming smiles across Dhaka since 2010. We believe every
-              patient deserves gentle, expert, and compassionate dental care.
+              {t("brand.description")}
             </p>
             {/* Social Icons */}
             <div className="flex gap-3">
-              {[
-                { Icon: Globe, label: "Facebook" },
-                { Icon: Globe, label: "Instagram" },
-                { Icon: Globe, label: "Twitter" },
-              ].map(({ Icon, label }) => (
+              {socialLinks.map(({ Icon, translationKey }) => (
                 <a
-                  key={label}
+                  key={translationKey}
                   href="#"
-                  aria-label={label}
+                  aria-label={t(translationKey)}
                   className="w-9 h-9 bg-slate-800 hover:bg-primary-brand rounded-lg flex items-center justify-center text-slate-400 hover:text-white transition-all duration-200"
                 >
                   <Icon className="w-4 h-4" />
@@ -66,17 +69,17 @@ export default function Footer() {
           {/* Quick Links */}
           <div>
             <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-5">
-              Quick Links
+              {t("headers.quickLinks")}
             </h3>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
-                <li key={link.label}>
+                <li key={link.translationKey}>
                   <Link
                     href={link.href}
                     className="text-slate-400 hover:text-primary-light text-sm transition-colors duration-200 flex items-center gap-2 group"
                   >
                     <span className="w-1 h-1 bg-primary-light rounded-full group-hover:w-2 transition-all duration-200" />
-                    {link.label}
+                    {t(link.translationKey)}
                   </Link>
                 </li>
               ))}
@@ -86,28 +89,28 @@ export default function Footer() {
           {/* Working Hours */}
           <div>
             <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-5">
-              Working Hours
+              {t("headers.workingHours")}
             </h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-2 text-sm text-slate-400">
                 <Clock className="w-4 h-4 text-primary-light mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-slate-300">Sun – Thu</p>
-                  <p>9:00 AM – 8:00 PM</p>
+                  <p className="text-slate-300">{t("workingHours.sunThu")}</p>
+                  <p>{t("workingHours.sunThuTime")}</p>
                 </div>
               </li>
               <li className="flex items-start gap-2 text-sm text-slate-400">
                 <Clock className="w-4 h-4 text-primary-light mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-slate-300">Friday</p>
-                  <p>3:00 PM – 8:00 PM</p>
+                  <p className="text-slate-300">{t("workingHours.friday")}</p>
+                  <p>{t("workingHours.fridayTime")}</p>
                 </div>
               </li>
               <li className="flex items-start gap-2 text-sm text-slate-400">
                 <Clock className="w-4 h-4 text-primary-light mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-slate-300">Saturday</p>
-                  <p>9:00 AM – 6:00 PM</p>
+                  <p className="text-slate-300">{t("workingHours.saturday")}</p>
+                  <p>{t("workingHours.saturdayTime")}</p>
                 </div>
               </li>
             </ul>
@@ -116,7 +119,7 @@ export default function Footer() {
           {/* Contact Info */}
           <div>
             <h3 className="text-white font-semibold text-sm tracking-wider uppercase mb-5">
-              Contact
+              {t("headers.contact")}
             </h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-sm text-slate-400">
@@ -148,11 +151,9 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-sm">
-            © {currentYear} BrightSmile Dental. All rights reserved.
+            {t("bottomBar.copyright", { year: currentYear })}
           </p>
-          <p className="text-slate-600 text-xs">
-            Crafted with ❤️ for healthier smiles in Dhaka
-          </p>
+          <p className="text-slate-600 text-xs">{t("bottomBar.craftedWith")}</p>
         </div>
       </div>
     </footer>

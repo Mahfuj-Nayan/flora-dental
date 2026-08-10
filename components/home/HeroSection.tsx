@@ -1,9 +1,8 @@
-// components/home/HeroSection.tsx
-
 "use client";
 
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import {
   ArrowRight,
   CalendarDays,
@@ -14,44 +13,46 @@ import {
 } from "lucide-react";
 
 export default function HeroSection() {
+  const t = useTranslations("Home.Hero");
+
   const anatomy = [
     {
       icon: "🛡️",
-      title: "Enamel",
-      desc: "Protects your tooth from daily wear.",
+      titleKey: "anatomy.enamel.title",
+      descKey: "anatomy.enamel.desc",
     },
     {
       icon: "〰️",
-      title: "Dentin",
-      desc: "Supports enamel and absorbs pressure.",
+      titleKey: "anatomy.dentin.title",
+      descKey: "anatomy.dentin.desc",
     },
     {
       icon: "❄️",
-      title: "Pulp",
-      desc: "Contains nerves and blood vessels that keep it alive.",
+      titleKey: "anatomy.pulp.title",
+      descKey: "anatomy.pulp.desc",
     },
     {
       icon: "🦷",
-      title: "Root",
-      desc: "Anchors the tooth firmly to the bone.",
+      titleKey: "anatomy.root.title",
+      descKey: "anatomy.root.desc",
     },
   ];
 
   const benefits = [
     {
       icon: ShieldCheck,
-      title: "Safe & Sterile",
-      desc: "Your safety is our priority",
+      titleKey: "benefits.safeAndSterile.title",
+      descKey: "benefits.safeAndSterile.desc",
     },
     {
       icon: Smile,
-      title: "Pain Free",
-      desc: "Comfortable treatments",
+      titleKey: "benefits.painFree.title",
+      descKey: "benefits.painFree.desc",
     },
     {
       icon: Sparkles,
-      title: "Lasting Care",
-      desc: "Long-term oral health",
+      titleKey: "benefits.lastingCare.title",
+      descKey: "benefits.lastingCare.desc",
     },
   ];
 
@@ -72,15 +73,15 @@ export default function HeroSection() {
             {/* Heading (Centered on mobile/tablet, left on desktop) */}
             <div className="flex flex-col items-center space-y-4 text-center sm:space-y-6 lg:items-start lg:text-left">
               <h1 className="text-4xl font-bold leading-[1.08] text-foreground sm:text-5xl lg:text-6xl">
-                Healthy <span className="text-primary-brand">Smiles,</span>
+                {t("title1")}
+                <span className="text-primary-brand">{t("title2")}</span>
                 <br />
-                Stronger You.
+                {t("title3")}
               </h1>
 
               {/* Subtitle */}
               <p className="hidden max-w-xl text-lg leading-relaxed text-foreground-muted sm:block">
-                State-of-the-art technology, gentle treatments, and a team that
-                truly cares for your smile.
+                {t("subtitle")}
               </p>
             </div>
 
@@ -101,7 +102,7 @@ export default function HeroSection() {
               >
                 <CalendarDays className="h-4 w-4 sm:h-5 sm:w-5" />
 
-                <span>Book Appointment</span>
+                <span>{t("buttons.bookAppointment")}</span>
 
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 sm:h-4 sm:w-4" />
               </Button>
@@ -111,7 +112,7 @@ export default function HeroSection() {
                 size="pill"
                 className="h-10 flex-1 px-3 text-xs duration-300 min-[400px]:px-4 sm:h-auto sm:flex-none sm:px-5 sm:text-sm"
               >
-                Our Services
+                {t("buttons.ourServices")}
               </Button>
             </motion.div>
 
@@ -133,11 +134,11 @@ export default function HeroSection() {
                   </div>
 
                   <h3 className="mt-1.5 text-[10px] font-semibold leading-tight text-foreground min-[400px]:text-xs sm:mt-2 sm:text-sm">
-                    {benefit.title}
+                    {t(benefit.titleKey)}
                   </h3>
 
                   <p className="mt-1 hidden text-xs text-foreground-muted lg:block md:block">
-                    {benefit.desc}
+                    {t(benefit.descKey)}
                   </p>
                 </motion.div>
               ))}
@@ -240,7 +241,7 @@ export default function HeroSection() {
             >
               <img
                 src="/tooth-hero.png"
-                alt="Tooth"
+                alt={t("imageAlt")}
                 className="
                   w-44
                   object-contain
@@ -258,7 +259,7 @@ export default function HeroSection() {
             <div className="absolute right-0 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-4 lg:flex">
               {anatomy.map((item, index) => (
                 <motion.div
-                  key={item.title}
+                  key={item.titleKey}
                   initial={{
                     opacity: 0,
                     x: 30,
@@ -281,11 +282,11 @@ export default function HeroSection() {
 
                   <div className="max-w-[220px]">
                     <h3 className="text-lg font-semibold text-foreground-subtle">
-                      {item.title}
+                      {t(item.titleKey)}
                     </h3>
 
                     <p className="mt-1 text-sm leading-7 text-foreground-muted">
-                      {item.desc}
+                      {t(item.descKey)}
                     </p>
                   </div>
                 </motion.div>
@@ -297,7 +298,7 @@ export default function HeroSection() {
           <div className="order-3 grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-12 sm:gap-y-8 lg:hidden">
             {anatomy.map((item, index) => (
               <motion.div
-                key={item.title}
+                key={item.titleKey}
                 initial={{
                   opacity: 0,
                   x: index % 2 === 0 ? -20 : 20,
@@ -320,11 +321,11 @@ export default function HeroSection() {
 
                 <div className="min-w-0">
                   <h3 className="text-sm font-semibold text-foreground-subtle sm:text-base">
-                    {item.title}
+                    {t(item.titleKey)}
                   </h3>
 
                   <p className="mt-1 text-xs leading-5 text-foreground-muted sm:text-sm sm:leading-6">
-                    {item.desc}
+                    {t(item.descKey)}
                   </p>
                 </div>
               </motion.div>
@@ -344,11 +345,11 @@ export default function HeroSection() {
 
           <div className="leading-tight">
             <p className="text-[11px] text-foreground-muted sm:text-xs">
-              Open Today
+              {t("workingHours.openToday")}
             </p>
 
             <p className="text-xs font-semibold text-foreground sm:text-sm">
-              9:00 AM – 8:00 PM
+              {t("workingHours.hours")}
             </p>
           </div>
         </motion.div>

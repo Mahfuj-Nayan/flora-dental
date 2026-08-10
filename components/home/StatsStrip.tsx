@@ -1,15 +1,18 @@
-/* ===== components/home/StatsStrip.tsx ===== */
+"use client";
 
 import { Users, Award, Smile, Shield } from "lucide-react";
+import { useTranslations } from "next-intl";
 
-const stats = [
-  { icon: Users, value: "10,000+", label: "Happy Patients" },
-  { icon: Award, value: "15+", label: "Years Experience" },
-  { icon: Smile, value: "98%", label: "Satisfaction Rate" },
-  { icon: Shield, value: "100%", label: "Sterilized & Safe" },
+const statsConfig = [
+  { icon: Users, key: "happyPatients" },
+  { icon: Award, key: "yearsExperience" },
+  { icon: Smile, key: "satisfactionRate" },
+  { icon: Shield, key: "sterilizedSafe" },
 ];
 
 export default function StatsStrip() {
+  const t = useTranslations("Home.StatsStrip");
+
   return (
     <section className="bg-gradient-to-br from-banner-start via-banner-via to-banner-end py-12 sm:py-16 relative overflow-hidden">
       {/* Decorative blobs */}
@@ -17,9 +20,9 @@ export default function StatsStrip() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-12">
-          {stats.map(({ icon: Icon, value, label }, idx) => (
+          {statsConfig.map(({ icon: Icon, key }, idx) => (
             <div
-              key={label}
+              key={key}
               className="text-center transform transition-transform duration-300 hover:scale-105"
               style={{ animationDelay: `${idx * 0.1}s` }}
             >
@@ -32,10 +35,10 @@ export default function StatsStrip() {
                 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-1"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                {value}
+                {t(`${key}.value`)}
               </p>
               <p className="text-teal-100 text-xs sm:text-sm font-medium">
-                {label}
+                {t(`${key}.label`)}
               </p>
             </div>
           ))}

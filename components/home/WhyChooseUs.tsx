@@ -1,4 +1,4 @@
-/* ===== components/home/WhyChooseUs.tsx ===== */
+"use client";
 
 import {
   ShieldCheck,
@@ -10,61 +10,56 @@ import {
   PhoneCall,
   Wallet,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import SectionHeader from "@/components/SectionHeader";
 
 const features = [
   {
     icon: Building2,
-    title: "Modern Clinic",
-    desc: "State-of-the-art dental facilities designed specifically for your comfort.",
+    key: "modernClinic",
   },
   {
     icon: Users,
-    title: "Expert Team",
-    desc: "Highly qualified professionals dedicated to your long-term oral health.",
+    key: "expertTeam",
   },
   {
     icon: PhoneCall,
-    title: "24/7 Support",
-    desc: "Round-the-clock emergency assistance when you need it most.",
+    key: "support247",
   },
   {
     icon: Wallet,
-    title: "Affordable Cost",
-    desc: "Transparent pricing and flexible payment plans for all treatments.",
+    key: "affordableCost",
   },
   {
     icon: ShieldCheck,
-    title: "Safe & Hygienic",
-    desc: "Strict sterilization protocols ensuring an absolutely clean environment.",
+    key: "safeAndHygienic",
   },
   {
     icon: HeartPulse,
-    title: "Gentle Care",
-    desc: "Advanced local anesthesia for a completely painless, anxiety-free visit.",
+    key: "gentleCare",
   },
   {
     icon: Cpu,
-    title: "Advanced Tech",
-    desc: "3D scanning and digital X-rays for highly precise, faster treatments.",
+    key: "advancedTech",
   },
   {
     icon: Clock,
-    title: "Fast Booking",
-    desc: "Convenient appointment times designed to fit into your busy lifestyle.",
+    key: "fastBooking",
   },
 ];
 
 export default function WhyChooseUs() {
+  const t = useTranslations("Home.WhyChooseUs");
+
   return (
     <section className="py-12 sm:py-16 lg:py-20 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
         <div className="mb-20">
           <SectionHeader
-            label="Why Choose Us"
-            title="Experience the BrightSmile Difference"
-            subtitle="We combine world-class dental expertise with a patient-first approach to ensure your comfort, health, and confidence."
+            label={t("header.label")}
+            title={t("header.title")}
+            subtitle={t("header.subtitle")}
             centered={true}
           />
         </div>
@@ -92,10 +87,10 @@ export default function WhyChooseUs() {
                   }}
                 >
                   <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
-                    {feature.title}
+                    {t(`features.${feature.key}.title`)}
                   </h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    {feature.desc}
+                    {t(`features.${feature.key}.desc`)}
                   </p>
                 </div>
               </div>

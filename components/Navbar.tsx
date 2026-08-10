@@ -9,15 +9,17 @@ import { useTheme } from "next-themes";
 import { Sun, Moon, Menu, X, Stethoscope } from "lucide-react";
 import { Button, buttonVariants } from "./ui/button";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "Price List", href: "/pricing" },
-  { label: "Contact", href: "/contact" },
+  { translationKey: "home", href: "/" },
+  { translationKey: "services", href: "/services" },
+  { translationKey: "priceList", href: "/pricing" },
+  { translationKey: "contact", href: "/contact" },
 ];
 
 export default function Navbar() {
+  const t = useTranslations("Navbar");
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -62,10 +64,10 @@ export default function Navbar() {
                   className="font-display text-lg font-bold text-foreground leading-none"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  BrightSmile
+                  {t("brand.title")}
                 </p>
                 <p className="text-[10px] font-medium tracking-widest text-primary-brand uppercase">
-                  Dental
+                  {t("brand.subtitle")}
                 </p>
               </div>
             </Link>
@@ -82,7 +84,7 @@ export default function Navbar() {
                       : "text-muted-foreground hover:text-primary-brand"
                   }`}
                 >
-                  {link.label}
+                  {t(`navLinks.${link.translationKey}`)}
                 </Link>
               ))}
             </div>
@@ -94,7 +96,7 @@ export default function Navbar() {
                 <button
                   onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                   className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary-brand dark:hover:bg-primary-light hover:text-white transition-all duration-200"
-                  aria-label="Toggle theme"
+                  aria-label={t("accessibility.toggleTheme")}
                 >
                   {theme === "dark" ? (
                     <Sun className="w-4 h-4" />
@@ -112,14 +114,14 @@ export default function Navbar() {
                   "hidden md:inline-flex h-auto px-5 py-2.5 rounded-2xl border-2 border-primary-brand text-primary-brand hover:bg-primary-brand hover:text-white",
                 )}
               >
-                Book Appointment
+                {t("buttons.bookAppointment")}
               </Link>
 
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
                 className="md:hidden p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary-brand hover:text-white transition-all duration-200"
-                aria-label="Toggle menu"
+                aria-label={t("accessibility.toggleMenu")}
               >
                 {mobileOpen ? (
                   <X className="w-5 h-5" />
@@ -148,7 +150,7 @@ export default function Navbar() {
                     : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                 }`}
               >
-                {link.label}
+                {t(`navLinks.${link.translationKey}`)}
               </Link>
             ))}
             <Link
