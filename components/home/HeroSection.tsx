@@ -43,78 +43,100 @@ export default function HeroSection() {
       title: "Safe & Sterile",
       desc: "Your safety is our priority",
     },
-    { icon: Smile, title: "Pain Free", desc: "Comfortable treatments" },
-    { icon: Sparkles, title: "Lasting Care", desc: "Long-term oral health" },
+    {
+      icon: Smile,
+      title: "Pain Free",
+      desc: "Comfortable treatments",
+    },
+    {
+      icon: Sparkles,
+      title: "Lasting Care",
+      desc: "Long-term oral health",
+    },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-hero-start via-hero-mid to-hero-end overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 pt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
-          {/* LEFT SECTION - Text Content */}
+    <section className="relative min-h-screen overflow-hidden bg-gradient-to-br from-hero-start via-hero-mid to-hero-end">
+      <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-20 lg:px-6 lg:pt-20">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-8">
+          {/* =========================================================
+              LEFT — CONTENT
+          ========================================================= */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-2 space-y-8"
+            className="order-1 space-y-6 sm:space-y-8 lg:col-span-2"
           >
-            {/* Badge */}
-
-            {/* Heading */}
-            <div className="space-y-6">
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight text-foreground">
+            {/* Heading (Centered on mobile/tablet, left on desktop) */}
+            <div className="flex flex-col items-center space-y-4 text-center sm:space-y-6 lg:items-start lg:text-left">
+              <h1 className="text-4xl font-bold leading-[1.08] text-foreground sm:text-5xl lg:text-6xl">
                 Healthy <span className="text-primary-brand">Smiles,</span>
                 <br />
                 Stronger You.
               </h1>
-              <p className="text-lg text-foreground-muted leading-relaxed max-w-xl">
+
+              {/* Subtitle */}
+              <p className="hidden max-w-xl text-lg leading-relaxed text-foreground-muted sm:block">
                 State-of-the-art technology, gentle treatments, and a team that
                 truly cares for your smile.
               </p>
             </div>
-            {/* CTA Buttons */}
+
+            {/* =======================================================
+                CTA BUTTONS (Centered on mobile/tablet, left on desktop)
+            ======================================================= */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
               transition={{ delay: 0.25 }}
-              className="flex flex-col sm:flex-row gap-4 pt-2"
+              className="flex w-full justify-center gap-2 pt-0 sm:gap-4 sm:pt-2 lg:justify-start"
             >
               <Button
                 variant="btn-primary"
                 size="pill"
-                className="group gap-2 duration-300"
+                className="group h-10 flex-1 gap-1.5 px-3 text-xs duration-300 min-[400px]:px-4 sm:h-auto sm:flex-none sm:gap-2 sm:px-5 sm:text-sm"
               >
-                <CalendarDays className="h-5 w-5" />
-                Book Appointment
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <CalendarDays className="h-4 w-4 sm:h-5 sm:w-5" />
+
+                <span>Book Appointment</span>
+
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 sm:h-4 sm:w-4" />
               </Button>
 
               <Button
                 variant="outline-custom"
                 size="pill"
-                className="duration-300"
+                className="h-10 flex-1 px-3 text-xs duration-300 min-[400px]:px-4 sm:h-auto sm:flex-none sm:px-5 sm:text-sm"
               >
                 Our Services
               </Button>
             </motion.div>
 
-            {/* Benefits Grid */}
-            <div className="grid grid-cols-3 gap-4 pt-4">
+            {/* =======================================================
+                BENEFITS
+            ======================================================= */}
+            <div className="grid grid-cols-3 gap-2 pt-1 sm:pt-4 md:max-w-[75%] sm:max-w-[75%] md:mx-auto sm:mx-auto lg:mx-0 lg:max-w-none">
               {benefits.map((benefit, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.2 }}
-                  className="flex flex-col items-center text-center space-y-2"
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.15 }}
+                  className="flex min-w-0 flex-col items-center text-center"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-100 dark:bg-cyan-900 text-primary-brand">
-                    <benefit.icon className="h-6 w-6" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-cyan-100 text-primary-brand dark:bg-cyan-900 sm:h-11 sm:w-11 lg:h-12 lg:w-12">
+                    <benefit.icon className="h-4 w-4 sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
                   </div>
-                  <h3 className="font-semibold text-sm text-foreground">
+
+                  <h3 className="mt-1.5 text-[10px] font-semibold leading-tight text-foreground min-[400px]:text-xs sm:mt-2 sm:text-sm">
                     {benefit.title}
                   </h3>
-                  <p className="text-xs text-foreground-muted">
+
+                  <p className="mt-1 hidden text-xs text-foreground-muted lg:block md:block">
                     {benefit.desc}
                   </p>
                 </motion.div>
@@ -122,15 +144,28 @@ export default function HeroSection() {
             </div>
           </motion.div>
 
-          {/* RIGHT - Tooth with Sparkles */}
-
+          {/* =========================================================
+              RIGHT — TOOTH & ANIMATIONS
+          ========================================================= */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-3 relative flex items-center justify-center h-[650px] -mt-16 lg:-mt-24"
+            className="
+              order-2
+              relative
+              flex
+              h-[340px]
+              items-center
+              justify-center
+              sm:h-[400px]
+              md:h-[440px]
+              lg:col-span-3
+              lg:-mt-24
+              lg:h-[650px]
+            "
           >
-            <div className=""></div>
             {/* Glow */}
             <motion.div
               animate={{
@@ -141,14 +176,48 @@ export default function HeroSection() {
                 duration: 4,
                 repeat: Infinity,
               }}
-              className="absolute w-[520px] h-[520px] rounded-full bg-gradient-to-r from-cyan-400/30 via-sky-300/30 to-cyan-400/30 dark:from-cyan-400/60 dark:via-sky-300/60 dark:to-cyan-400/60 blur-3xl -translate-x-16 lg:-translate-x-20"
+              className="
+                absolute
+                h-[250px]
+                w-[250px]
+                rounded-full
+                bg-gradient-to-r
+                from-cyan-400/30
+                via-sky-300/30
+                to-cyan-400/30
+                blur-3xl
+                sm:h-[320px]
+                sm:w-[320px]
+                md:h-[360px]
+                md:w-[360px]
+                lg:h-[520px]
+                lg:w-[520px]
+                lg:-translate-x-20
+                dark:from-cyan-400/60
+                dark:via-sky-300/60
+                dark:to-cyan-400/60
+              "
             />
 
-            {/* Orbit */}
+            {/* ORIGINAL CSS BORDER ORBIT */}
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-0 rounded-full border-2 border-cyan-300/30 -translate-x-16 lg:-translate-x-20"
+              className="
+                absolute
+                rounded-full
+                border-2
+                border-cyan-300/30
+                h-[300px]
+                w-[260px]
+                sm:h-[380px]
+                sm:w-[340px]
+                md:h-[460px]
+                md:w-[400px]
+                lg:h-[600px]
+                lg:w-[520px]
+                lg:-translate-x-20
+              "
             />
 
             {/* Tooth */}
@@ -161,17 +230,32 @@ export default function HeroSection() {
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="relative z-20 -translate-x-16 lg:-translate-x-20"
+              className="
+                relative
+                z-20
+                translate-x-0
+                md:-translate-x-2
+                lg:-translate-x-20
+              "
             >
               <img
                 src="/tooth-hero.png"
                 alt="Tooth"
-                className="w-72 lg:w-[340px] object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.25)]"
+                className="
+                  w-44
+                  object-contain
+                  drop-shadow-[0_20px_40px_rgba(0,0,0,0.22)]
+                  min-[400px]:w-52
+                  sm:w-52
+                  md:w-68
+                  lg:w-[340px]
+                  lg:drop-shadow-[0_30px_60px_rgba(0,0,0,0.25)]
+                "
               />
             </motion.div>
 
-            {/* Right Anatomy Panel */}
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-4 z-30">
+            {/* Desktop Anatomy Panel */}
+            <div className="absolute right-0 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-4 lg:flex">
               {anatomy.map((item, index) => (
                 <motion.div
                   key={item.title}
@@ -183,12 +267,13 @@ export default function HeroSection() {
                     opacity: 1,
                     x: 0,
                   }}
+                  viewport={{ once: true }}
                   transition={{
                     delay: index * 0.15,
                   }}
-                  className="flex items-start gap-2 hover:scale-[1.02] transition-all duration-300"
+                  className="flex items-start gap-2 transition-all duration-300 hover:scale-[1.02]"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border-outline bg-transparent shadow-lg backdrop-blur-md">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border-outline bg-transparent shadow-lg backdrop-blur-md">
                     <span className="text-3xl text-primary-brand">
                       {item.icon}
                     </span>
@@ -207,25 +292,67 @@ export default function HeroSection() {
               ))}
             </div>
           </motion.div>
+
+          {/* Mobile / Tablet Anatomy Panel */}
+          <div className="order-3 grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-12 sm:gap-y-8 lg:hidden">
+            {anatomy.map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={{
+                  opacity: 0,
+                  x: index % 2 === 0 ? -20 : 20,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                }}
+                viewport={{ once: true }}
+                transition={{
+                  delay: index * 0.12,
+                }}
+                className="flex items-start gap-2 sm:gap-3"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-outline bg-transparent shadow-lg backdrop-blur-md sm:h-12 sm:w-12">
+                  <span className="text-2xl text-primary-brand sm:text-3xl">
+                    {item.icon}
+                  </span>
+                </div>
+
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-foreground-subtle sm:text-base">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-1 text-xs leading-5 text-foreground-muted sm:text-sm sm:leading-6">
+                    {item.desc}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
         {/* Bottom CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ delay: 0.8 }}
-          className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-border-outline bg-surface-glass px-5 py-3 shadow-lg backdrop-blur-md"
+          className="z-30 mx-auto my-12 flex w-fit items-center gap-3 rounded-full border border-border-outline bg-surface-glass px-4 py-2.5 shadow-lg backdrop-blur-md sm:px-5 sm:py-3 lg:my-16"
         >
           <Clock className="h-5 w-5 text-primary-brand" />
 
           <div className="leading-tight">
-            <p className="text-xs text-foreground-muted">Open Today</p>
-            <p className="text-sm font-semibold text-foreground">
+            <p className="text-[11px] text-foreground-muted sm:text-xs">
+              Open Today
+            </p>
+
+            <p className="text-xs font-semibold text-foreground sm:text-sm">
               9:00 AM – 8:00 PM
             </p>
           </div>
         </motion.div>
       </div>
-    </div>
+    </section>
   );
 }

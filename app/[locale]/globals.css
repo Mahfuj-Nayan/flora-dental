@@ -125,7 +125,7 @@
     --hero-end: rgb(4 47 46 / 0.4);
 
     /* Card backgrounds */
-    --card-background: var(--color-slate-950);
+    --card-background: var(--color-slate-900);
     --card-background-hover: var(--color-slate-900);
   }
 
