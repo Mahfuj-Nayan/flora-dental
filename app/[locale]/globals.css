@@ -11,8 +11,10 @@
   --font-display: "Poppins", sans-serif;
 
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
-    Cantarell, sans-serif;
+    var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, sans-serif;
+
+  --font-bangla: var(--font-bangla), serif;
 
   /* --- NEW SEMANTIC COLORS --- */
   --color-background: var(--background);
