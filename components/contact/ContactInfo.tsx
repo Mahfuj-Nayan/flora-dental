@@ -3,6 +3,8 @@
 import { Link } from "@/i18n/navigation";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { siteConfig } from "@/lib/data";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "../ui/button";
 
 const hours = [
   { day: "Sunday – Thursday", time: "9:00 AM – 8:00 PM" },
@@ -103,20 +105,26 @@ export default function ContactInfo() {
 
       {/* Quick Action Buttons */}
       <div className="grid grid-cols-2 gap-3">
-        <a
+        <Link
           href={`tel:${siteConfig.phone}`}
-          className="btn-secondary text-sm py-3 px-4 justify-center"
+          className={cn(
+            buttonVariants({ variant: "outline-custom", size: "pill" }),
+            "text-sm py-3 px-4 justify-center gap-2",
+          )}
         >
-          <Phone className="w-4 h-4" />
+          <Phone className="w-4 h-4 " />
           Call Now
-        </a>
-        <a
+        </Link>
+        <Link
           href={`mailto:${siteConfig.email}`}
-          className="btn-primary text-sm py-3 px-4 justify-center"
+          className={cn(
+            buttonVariants({ variant: "outline-custom", size: "pill" }),
+            "text-sm py-3 px-4 justify-center gap-2",
+          )}
         >
           <Mail className="w-4 h-4" />
           Email Us
-        </a>
+        </Link>
       </div>
     </div>
   );

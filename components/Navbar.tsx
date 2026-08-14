@@ -15,7 +15,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 const navLinks = [
   { translationKey: "home", href: "/" },
   { translationKey: "services", href: "/services" },
-  { translationKey: "priceList", href: "/pricing" },
+  // { translationKey: "priceList", href: "/pricing" },
   { translationKey: "contact", href: "/contact" },
 ];
 
