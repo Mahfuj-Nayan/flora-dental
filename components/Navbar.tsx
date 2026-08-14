@@ -10,11 +10,12 @@ import { Sun, Moon, Menu, X, Stethoscope } from "lucide-react";
 import { Button, buttonVariants } from "./ui/button";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const navLinks = [
   { translationKey: "home", href: "/" },
   { translationKey: "services", href: "/services" },
-  { translationKey: "priceList", href: "/pricing" },
+  // { translationKey: "priceList", href: "/pricing" },
   { translationKey: "contact", href: "/contact" },
 ];
 
@@ -46,10 +47,10 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-500 ${
           scrolled
-            ? "bg-white/90 dark:bg-slate-950/90 backdrop-blur-lg shadow-md border-b border-slate-100 dark:border-slate-800"
-            : "bg-transparent"
+            ? "bg-white/90 dark:bg-slate-950/90 backdrop-blur-lg shadow-md border-slate-100 dark:border-slate-800"
+            : "bg-transparent border-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -91,6 +92,9 @@ export default function Navbar() {
 
             {/* Right Side Actions */}
             <div className="flex items-center gap-3">
+              {/* Language Switcher */}
+              <LanguageSwitcher />
+
               {/* Theme Toggle */}
               {mounted && (
                 <button
@@ -157,7 +161,7 @@ export default function Navbar() {
               href="/contact"
               className="btn-primary mt-2 justify-center text-sm"
             >
-              Book Appointment
+              {t("buttons.bookAppointment")}
             </Link>
           </div>
         </div>

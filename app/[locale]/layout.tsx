@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
+import { Inter, Noto_Serif_Bengali } from "next/font/google";
 
 import "./globals.css";
 
@@ -11,6 +12,18 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+
+// 1. Initialize fonts
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const notoSerifBengali = Noto_Serif_Bengali({
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-bangla",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -46,9 +59,18 @@ export default async function LocaleLayout({ children, params }: Props) {
   // Load messages for current locale
   const messages = await getMessages();
 
+  // 2. Select default font class based on locale
+  const defaultFontClass = locale === "bn" ? "font-bangla" : "font-sans";
+
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body className="antialiased min-h-screen flex flex-col">
+    <html
+      lang={locale}
+      className={`${inter.variable} ${notoSerifBengali.variable}`}
+      suppressHydrationWarning
+    >
+      <body
+        className={`${defaultFontClass} antialiased min-h-screen flex flex-col`}
+      >
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"

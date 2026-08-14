@@ -11,8 +11,10 @@
   --font-display: "Poppins", sans-serif;
 
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
-    Cantarell, sans-serif;
+    var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, sans-serif;
+
+  --font-bangla: var(--font-bangla), serif;
 
   /* --- NEW SEMANTIC COLORS --- */
   --color-background: var(--background);
@@ -25,6 +27,8 @@
 
   --color-primary-brand: var(--primary-brand);
   --color-primary-light: var(--primary-light);
+  --color-light-brand: var(--light-brand);
+  --color-mid-brand: var(--mid-brand);
 
   --color-banner-start: var(--banner-start);
   --color-banner-via: var(--banner-via);
@@ -64,6 +68,8 @@
     /* Brand Colors */
     --primary-brand: var(--color-cyan-600);
     --primary-light: var(--color-cyan-400);
+    --light-brand: var(--color-cyan-300);
+    --mid-brand: var(--color-cyan-500);
 
     /* Banner colors */
     --banner-start: var(--color-cyan-800);
@@ -102,7 +108,9 @@
 
     /* Brand Colors */
     --primary-brand: var(--color-cyan-500);
-    --primary-light: var(--color-cyan-500);
+    --primary-light: var(--color-cyan-400);
+    --light-brand: var(--color-cyan-600);
+    --mid-brand: var(--color-cyan-900);
 
     /* Banner colors */
     --banner-start: var(--color-cyan-900);

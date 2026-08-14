@@ -213,5 +213,124 @@
         "label": "Sterilized & Safe"
       }
     }
+  },
+  "Services": {
+    "Hero": {
+      "label": "What We Offer",
+      "title": "Comprehensive Dental Care, Under One Roof",
+      "subtitle": "From routine check-ups to complete smile transformations — every service delivered with precision, compassion, and the latest technology.",
+      "button": "Book Appointment"
+    },
+
+    "COMM": "============== Detailed Services Section ==============",
+    "Detailed": {
+      "header": {
+        "label": "Our Treatments",
+        "title": "Explore Our Specialized Dental Care",
+        "subtitle": "Comprehensive, high-precision dental treatments designed around your individual comfort."
+      },
+      "items": {
+        "consultation-diagnostics": {
+          "title": "Consultation & Digital X-Ray Diagnostics",
+          "imageAlt": "Dental consultation and oral examination",
+          "description": "A thorough clinical oral examination is the foundation of effective, long-term dental care. Using advanced periapical digital X-rays and intraoral imaging, our dental specialists carefully inspect your teeth, root canals, and underlying jawbone structures. We identify hidden cavity risks, early gum inflammation, and structural misalignments early, allowing us to map out a completely personalized, comfortable, and highly accurate treatment plan."
+        },
+        "scaling-polishing": {
+          "title": "Scaling, Polishing & Deep Curettage",
+          "imageAlt": "Dental scaling and teeth polishing procedure",
+          "description": "Over time, persistent bacterial plaque and hardened tartar build up around the gumline in areas regular brushing cannot reach. Our gentle ultrasonic scaling and stain polishing procedure removes stubborn discoloration while restoring your teeth's natural smoothness and clean feel. For patients with deeper subgingival buildup, targeted deep curettage eliminates infection, halts periodontal disease progression, and restores firm, healthy gum tissue."
+        },
+        "root-canal-treatment": {
+          "title": "Precision Root Canal Treatment (RCT)",
+          "imageAlt": "Endodontic root canal therapy procedure",
+          "description": "Preserve your natural teeth and alleviate acute dental pain with modern, highly effective root canal therapy. Utilizing high-precision rotary Endomotor technology alongside delicate manual instrumentation, infected root pulp is thoroughly cleaned, disinfected, and sealed. We perform primary RCT, complex re-root canal treatments, post & core structural reinforcements, and protective endo buildups to completely restore badly decayed or damaged teeth to full strength."
+        },
+        "fillings-gap-closure": {
+          "title": "Laser Composite Fillings & Diastema Gap Closure",
+          "imageAlt": "Laser tooth filling and aesthetic restoration",
+          "description": "Repair tooth decay and close unsightly gaps with seamless, tooth-colored aesthetic restorations that match your natural enamel. We offer high-strength Glass Ionomer (G.I.) fillings, laser-cured composite restorations for deep cavity protection, and specialized cosmetic diastema closures. By closing front teeth gaps using advanced light-cured composite materials, we deliver an immediate, flawless smile makeover without the need for lengthy orthodontic braces."
+        },
+        "crowns-bridges-zirconia": {
+          "title": "Zirconia & Aesthetic Dental Crowns",
+          "imageAlt": "Metal-free Zirconia dental crown placement",
+          "description": "Protect heavily decayed, fractured, or root-canal-treated teeth with medical-grade aesthetic dental crowns engineered for lifelong durability. We specialize in 100% metal-free Zirconia crowns and premium full-porcelain restorations. Crafted with exceptional precision, these crowns offer superior biocompatibility, maximum chewing resistance, and a natural optical translucency that blends seamlessly with your surrounding natural teeth."
+        },
+        "extractions-oral-surgery": {
+          "title": "Painless Extraction & Surgical Wisdom Tooth Removal",
+          "imageAlt": "Painless tooth extraction and oral surgery",
+          "description": "When a tooth is severely fractured, unsalvageable, or compromised by infection, safe removal prevents serious complications from spreading. We perform gentle, completely painless extractions for both front and back teeth under local anesthesia. For painful, impacted, or misaligned wisdom teeth, our experienced surgeons carry out precise minor oral surgery to carefully remove the tooth, minimize tissue trauma, and ensure rapid post-operative healing."
+        },
+        "pediatric-dentistry": {
+          "title": "Pediatric Dentistry & Children's Care",
+          "imageAlt": "Gentle pediatric dental care for young children",
+          "description": "Fostering positive, anxiety-free dental visits for young children through compassionate, specialized pediatric care. Our treatments include painless primary milk tooth extractions, space maintainers to guide healthy permanent tooth eruption, and protective fissure sealants to prevent early cavities. We also perform gentle pediatric pulpotomy and pulpectomy treatments for infected baby teeth, along with safe abscess drainage to maintain your child's overall oral health."
+        },
+        "orthodontics-whitening-guards": {
+          "title": "Braces, Teeth Whitening & Custom Night Guards",
+          "imageAlt": "Orthodontic braces and professional teeth whitening",
+          "description": "Enhance, align, and protect your smile with our comprehensive suite of advanced aesthetic and preventive dental solutions. We provide tailored orthodontic metal braces treatments to correct misaligned teeth and bite issues, professional teeth whitening for instant shade brightening, custom-molded night guards to prevent nocturnal teeth grinding (bruxism), and high-quality removable dentures designed to replace missing teeth and restore comfortable chewing ability."
+        }
+      }
+    },
+    "COMM": "============== End of Detailed Services Section ==============",
+    "Technology": {
+      "header": {
+        "label": "Our Technology",
+        "title": "State-of-the-Art Instruments",
+        "subtitle": "We invest in the latest dental technology because you deserve the most accurate, comfortable, and efficient treatment possible."
+      },
+      "bottomText": "Visit our clinic to experience these advanced technologies firsthand and see how they enhance your dental care.",
+      "items": {
+        "1": {
+          "title": "Digital X-Rays",
+          "description": "90% less radiation than traditional film. Instant, high-definition imaging for precise diagnosis."
+        },
+        "2": {
+          "title": "Laser Dentistry",
+          "description": "Minimally invasive soft-tissue procedures with faster healing, less pain, and no sutures."
+        },
+        "3": {
+          "title": "Intraoral Cameras",
+          "description": "Tiny HD cameras let you see exactly what your dentist sees — transparency in every diagnosis."
+        },
+        "4": {
+          "title": "CAD/CAM Crowns",
+          "description": "Same-day ceramic crowns designed, milled, and placed in a single visit using 3D technology."
+        },
+        "5": {
+          "title": "Air Abrasion",
+          "description": "Drill-free micro-decay removal using a stream of alumina particles — no needle, no noise."
+        },
+        "6": {
+          "title": "Sterilization Suite",
+          "description": "Hospital-grade autoclave sterilization and disposable barriers for your absolute safety."
+        }
+      }
+    },
+    "Process": {
+      "header": {
+        "label": "Our Process",
+        "title": "Your Journey to a Flora Advanced Dental",
+        "subtitle": "We've designed every step to be transparent, comfortable, and centred around you."
+      },
+      "items": {
+        "01": {
+          "title": "Book Appointment",
+          "desc": "Choose a convenient slot online or call us directly — same-day bookings available."
+        },
+        "02": {
+          "title": "Initial Consultation",
+          "desc": "Comprehensive oral exam with digital X-rays and a thorough discussion of your goals."
+        },
+        "03": {
+          "title": "Custom Treatment Plan",
+          "desc": "Receive a detailed, transparent plan with clear timeline and pricing — no surprises."
+        },
+        "04": {
+          "title": "Smile Transformation",
+          "desc": "Undergo treatment with our gentle team and enjoy your confident, healthy new smile."
+        }
+      }
+    }
   }
 }

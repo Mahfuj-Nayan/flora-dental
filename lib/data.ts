@@ -1,10 +1,10 @@
 // lib/data.ts
 
 export const siteConfig = {
-  name: "BrightSmile Dental",
+  name: "Flora Advanced Dental",
   tagline: "Where Every Smile Tells a Story",
-  address: "42 Medico Tower, Road 7, Sector 10, Uttara, Dhaka-1230, Bangladesh",
-  phone: "+880 1711-234567",
+  address: "Joydebpur Bus Stand, Joydebpur, Gazipur",
+  phone: "+880 16010 02588",
   email: "care@brightsmile.com.bd",
   hours: {
     weekdays: "Sunday – Thursday: 9:00 AM – 8:00 PM",

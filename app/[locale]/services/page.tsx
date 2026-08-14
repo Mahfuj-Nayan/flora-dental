@@ -6,6 +6,7 @@ import DoctorProfile from "@/components/services/DoctorProfile";
 import ServicesGrid from "@/components/services/ServicesGrid";
 import TechnologySection from "@/components/services/TechnologySection";
 import TreatmentProcess from "@/components/services/TreatmentProcess";
+import DetailedServices from "@/components/services/DetailedServices";
 
 export const metadata: Metadata = {
   title: "Services — Our Dental Treatments & Technology",
@@ -17,8 +18,9 @@ export default function ServicesPage() {
   return (
     <>
       <ServicesHeroSection />
-      <DoctorProfile />
-      <ServicesGrid />
+      {/* <DoctorProfile /> */}
+      {/* <ServicesGrid /> */}
+      <DetailedServices />
       <TechnologySection />
       <TreatmentProcess />
     </>
