@@ -1,3 +1,4 @@
+/* ===== components/home/ServicesSection.tsx ===== */
 "use client";
 
 import { useState, useEffect } from "react";
@@ -6,36 +7,43 @@ import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import SectionHeader from "@/components/SectionHeader";
 
-interface ServiceItem {
+interface ServiceConfigItem {
   id: string;
   image: string;
 }
 
-const services: ServiceItem[] = [
+const servicesConfig: ServiceConfigItem[] = [
   {
-    id: "extraction",
-    image:
-      "https://images.unsplash.com/photo-1598256989800-fea5f0615f28?auto=format&fit=crop&w=800&q=80",
+    id: "consultation-diagnostics",
+    image: "/services/consultation-examination.jpg",
   },
   {
-    id: "rootCanal",
-    image:
-      "https://images.unsplash.com/photo-1609840114035-3c981b782dea?auto=format&fit=crop&w=800&q=80",
+    id: "scaling-polishing",
+    image: "/services/dental-SPA.jpg",
   },
   {
-    id: "implants",
-    image:
-      "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80",
+    id: "root-canal-treatment",
+    image: "/services/root-canal-treatment.jpg",
   },
   {
-    id: "whitening",
-    image:
-      "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
+    id: "fillings-gap-closure",
+    image: "/services/gap-filling-closure.jpg",
   },
   {
-    id: "cleaning",
-    image:
-      "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80",
+    id: "crowns-bridges-zirconia",
+    image: "/services/zirconia-crown-placement.jpg",
+  },
+  {
+    id: "extractions-oral-surgery",
+    image: "/services/tooth-extractions.jpg",
+  },
+  {
+    id: "pediatric-dentistry",
+    image: "/services/child-care.jpg",
+  },
+  {
+    id: "orthodontics-whitening-guards",
+    image: "/services/orthodontics-whitening.jpg",
   },
 ];
 
@@ -45,7 +53,7 @@ export default function ServicesSection() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % services.length);
+      setCurrentIndex((prev) => (prev + 1) % servicesConfig.length);
     }, 5500);
     return () => clearInterval(timer);
   }, []);
@@ -64,23 +72,24 @@ export default function ServicesSection() {
             href="/services"
             className="block cursor-pointer group outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
           >
-            <div className="relative h-[480px] sm:h-[550px] lg:h-[650px] flex items-center justify-center">
-              {services.map((service, idx) => {
+            {/* Outer container maintains a fixed height to prevent page layout jumps, but cards center themselves inside it */}
+            <div className="relative h-[460px] sm:h-[520px] lg:h-[600px] flex items-center justify-center">
+              {servicesConfig.map((service, idx) => {
                 const isCurrent = idx === currentIndex;
                 const isPrev =
                   idx ===
-                  (currentIndex - 1 + services.length) % services.length;
-                const isNext = idx === (currentIndex + 1) % services.length;
+                  (currentIndex - 1 + servicesConfig.length) %
+                    servicesConfig.length;
+                const isNext =
+                  idx === (currentIndex + 1) % servicesConfig.length;
 
                 const isHidden = !isCurrent && !isPrev && !isNext;
-
-                const title = t(`services.${service.id}.title`);
-                const description = t(`services.${service.id}.description`);
 
                 return (
                   <motion.div
                     key={service.id}
-                    className="absolute flex flex-col w-[65vw] sm:w-[450px] lg:w-[650px] h-full bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800"
+                    // Removed `h-full` so the card shrink-wraps its contents vertically
+                    className="absolute flex flex-col w-[65vw] sm:w-[450px] lg:w-[650px] bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800"
                     initial={false}
                     animate={{
                       x: isCurrent
@@ -102,23 +111,23 @@ export default function ServicesSection() {
                       ease: [0.32, 0.72, 0, 1],
                     }}
                   >
-                    {/* Image Area */}
-                    <div className="relative h-[60%] shrink-0 bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    {/* Image Area - Replaced height percentage (60%) with fixed responsive heights */}
+                    <div className="relative h-[220px] sm:h-[280px] lg:h-[360px] shrink-0 bg-slate-200 dark:bg-slate-800 overflow-hidden">
                       <img
                         src={service.image}
-                        alt={title}
+                        alt={t(`items.${service.id}.imageAlt`)}
                         className="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-105"
                       />
                     </div>
 
-                    {/* Text Area */}
-                    <div className="flex-1 flex flex-col justify-center items-center p-6 sm:p-8 text-center">
+                    {/* Text Area - Removed flex-1 and justify-center so it fits tightly to the text */}
+                    <div className="flex flex-col items-center p-6 sm:p-8 text-center">
                       <div className="w-8 h-1 bg-teal-500 rounded-full mb-3 transition-all duration-700 group-hover:w-16 group-hover:bg-teal-400" />
                       <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-2 sm:mb-3 tracking-tight">
-                        {title}
+                        {t(`items.${service.id}.title`)}
                       </h3>
                       <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 sm:line-clamp-3">
-                        {description}
+                        {t(`items.${service.id}.description`)}
                       </p>
                     </div>
                   </motion.div>

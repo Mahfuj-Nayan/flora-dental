@@ -49,7 +49,7 @@ export default function LocationSection() {
               ({ icon: Icon, titleKey, content, href, color }) => (
                 <div
                   key={titleKey}
-                  className="card p-5 sm:p-6 flex gap-4 items-start hover:shadow-md transition-shadow"
+                  className="card p-5 sm:p-6 flex gap-6 items-start hover:shadow-md transition-shadow"
                 >
                   <div
                     className={`w-11 h-11 bg-${color}-100 dark:bg-${color}-900/30 rounded-xl flex items-center justify-center flex-shrink-0`}
@@ -78,15 +78,6 @@ export default function LocationSection() {
                 </div>
               ),
             )}
-
-            {/* CTA Button */}
-            <Link
-              href="/contact"
-              className="btn-primary w-full justify-center mt-2"
-            >
-              {t("getDirections")}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
 
           {/* Map */}

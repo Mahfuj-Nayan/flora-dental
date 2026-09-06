@@ -10,9 +10,9 @@ import ServicesSection from "@/components/home/ServicesSection";
 import DoctorProfile from "@/components/home/DoctorProfile";
 
 export const metadata: Metadata = {
-  title: "BrightSmile Dental — World-Class Dental Care in Dhaka",
+  title: "Flora Advanced Dental — World-Class Dental Care in Dhaka",
   description:
-    "Experience gentle, expert dental care at BrightSmile Dental, Uttara, Dhaka. Cosmetic dentistry, orthodontics, implants, and more. Book your appointment today.",
+    "Experience gentle, expert dental care at Flora Advanced Dental, Uttara, Dhaka. Cosmetic dentistry, orthodontics, implants, and more. Book your appointment today.",
 };
 
 export default function HomePage() {

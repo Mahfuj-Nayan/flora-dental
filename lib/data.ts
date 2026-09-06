@@ -1,7 +1,7 @@
 // lib/data.ts
 
 export const siteConfig = {
-  name: "Flora Advanced Dental",
+  name: "Flora Advancedd Dental",
   tagline: "Where Every Smile Tells a Story",
   address: "Joydebpur Bus Stand, Joydebpur, Gazipur",
   phone: "+880 16010 02588",
@@ -22,7 +22,7 @@ export const doctor = {
   role: "Lead Consultant & Founder",
   bio: [
     "Dr. Nadia Rahman is a distinguished dental surgeon with over 15 years of experience transforming smiles across Bangladesh. A gold medalist from Dhaka Dental College, she completed her FCPS specialization with distinction and pursued advanced training in implantology and cosmetic dentistry at King's College London.",
-    "Passionate about pain-free dentistry and patient comfort, Dr. Rahman founded BrightSmile Dental in 2010 with a single mission: to bring world-class oral care to Dhaka. She is a fellow of the Bangladesh Dental Society and a visiting lecturer at Dhaka Dental College.",
+    "Passionate about pain-free dentistry and patient comfort, Dr. Rahman founded Flora Advanced Dental in 2010 with a single mission: to bring world-class oral care to Dhaka. She is a fellow of the Bangladesh Dental Society and a visiting lecturer at Dhaka Dental College.",
   ],
   qualifications: [
     "BDS — Dhaka Dental College (Gold Medalist)",
@@ -264,7 +264,7 @@ export const reviews = [
     name: "Fatema Begum",
     role: "Teacher, Mirpur",
     rating: 5,
-    text: "Dr. Nadia is nothing short of a miracle worker. I had severe dental anxiety for years and avoided the dentist entirely. From the first consultation, her team made me feel so at ease. My root canal was genuinely painless. BrightSmile has changed my life.",
+    text: "Dr. Nadia is nothing short of a miracle worker. I had severe dental anxiety for years and avoided the dentist entirely. From the first consultation, her team made me feel so at ease. My root canal was genuinely painless. Flora Advanced has changed my life.",
     avatar: "FB",
     date: "March 2024",
   },
@@ -300,7 +300,7 @@ export const reviews = [
     name: "Nusrat Jahan",
     role: "Doctor, Banani",
     rating: 5,
-    text: "As a medical professional myself, I evaluate clinics critically. BrightSmile meets and exceeds international sterilization standards. The digital X-ray equipment is state-of-the-art and the team's clinical knowledge is impressive.",
+    text: "As a medical professional myself, I evaluate clinics critically. Flora Advanced meets and exceeds international sterilization standards. The digital X-ray equipment is state-of-the-art and the team's clinical knowledge is impressive.",
     avatar: "NJ",
     date: "November 2023",
   },

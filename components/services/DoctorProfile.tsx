@@ -18,7 +18,7 @@ export default function DoctorProfile() {
               <div className="rounded-3xl overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-800">
                 <img
                   src={doctor.imageUrl}
-                  alt={`${doctor.name} — Lead Dentist, BrightSmile Dental`}
+                  alt={`${doctor.name} — Lead Dentist, Flora Advanced Dental`}
                   className="w-full h-[480px] sm:h-[520px] object-cover object-top"
                 />
               </div>

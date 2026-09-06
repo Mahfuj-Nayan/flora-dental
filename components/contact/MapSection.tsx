@@ -24,14 +24,14 @@ export default function MapSection() {
             allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="BrightSmile Dental — Uttara, Dhaka Map"
+            title="Flora Advanced Dental — Uttara, Dhaka Map"
             className="map-frame"
           />
 
           {/* Overlay Info Card */}
           <div className="absolute bottom-6 left-6 bg-white dark:bg-slate-900 rounded-2xl shadow-xl p-4 sm:p-5 border border-slate-100 dark:border-slate-800 max-w-xs animate-fade-in">
             <p className="font-semibold text-slate-800 dark:text-white text-sm sm:text-base mb-2">
-              🏥 BrightSmile Dental
+              🏥 Flora Advanced Dental
             </p>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
               {siteConfig.address}

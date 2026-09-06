@@ -17,10 +17,7 @@ export default function CTABanner() {
 
       {/* Content */}
       <div className="relative max-w-3xl mx-auto text-center">
-        <h2
-          className="text-3xl sm:text-4xl lg:text-5xl text-white mb-4 sm:mb-6 leading-tight"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl text-white mb-4 sm:mb-6 leading-tight">
           {t("title")}
         </h2>
 

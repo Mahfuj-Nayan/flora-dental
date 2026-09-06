@@ -32,7 +32,7 @@ export default function LanguageSwitcher() {
       className="flex items-center gap-2 px-3 py-2 rounded-full border border-border-outline bg-surface-glass backdrop-blur-md hover:border-border-hover hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-300 disabled:opacity-50"
     >
       <Languages className="w-4 h-4 text-primary-brand" />
-      <span className="text-xs sm:text-sm font-semibold tracking-wide">
+      <span className="hidden sm:block text-xs sm:text-sm font-semibold tracking-wide">
         {locale === "en" ? "বাংলা" : "EN"}
       </span>
     </button>

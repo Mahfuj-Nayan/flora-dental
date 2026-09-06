@@ -1,40 +1,44 @@
 /* ===== components/home/DoctorProfile.tsx ===== */
 
-import { Link } from "@/i18n/navigation";
-import { ArrowRight, GraduationCap, Award, Stethoscope } from "lucide-react";
+import { GraduationCap, Award, Stethoscope, BadgeCheck } from "lucide-react";
 import SectionHeader from "@/components/SectionHeader";
+import { useTranslations } from "next-intl";
 
-const credentials = [
+// Configuration array stripped of English text
+const credentialsConfig = [
   {
+    id: "edu",
     icon: GraduationCap,
-    title: "BDS, MDS in Orthodontics",
-    desc: "Advanced degrees with honors from top-tier dental institutions.",
   },
   {
+    id: "training",
     icon: Award,
-    title: "15+ Years of Experience",
-    desc: "Award-winning practitioner with over 10,000 successful smile transformations.",
   },
   {
+    id: "consultant",
     icon: Stethoscope,
-    title: "Advanced Certifications",
-    desc: "Certified in modern Laser Dentistry and Invisalign clear aligners.",
+  },
+  {
+    id: "reg",
+    icon: BadgeCheck,
   },
 ];
 
 export default function DoctorProfile() {
+  const t = useTranslations("Home.DoctorProfile");
+
   return (
-    <section className="py-12 sm:py-16 lg:py-20  bg-background overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Changed to a 12-column grid for precise width control */}
+        {/* 12-column grid for precise width control */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Image Section - Now spans 5 columns out of 12 */}
-          <div className="relative order-2 lg:order-1 lg:col-span-5 w-full max-w-lg lg:max-w-none mx-auto pt-6 sm:pt-10 lg:pt-0 pr-6 pb-6 sm:pr-10 sm:pb-10 group">
+          {/* Image Section - Spans 5 columns. Order classes removed so it appears first on mobile */}
+          <div className="relative lg:col-span-5 w-full max-w-lg lg:max-w-none mx-auto pt-6 sm:pt-10 lg:pt-0 pr-6 pb-6 sm:pr-10 sm:pb-10 group">
             {/* Main Image Container */}
             <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl ring-1 ring-slate-900/5 dark:ring-white/10 bg-slate-100 dark:bg-slate-800 z-10">
               <img
-                src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=700&q=80"
-                alt="Portrait of Dr. Nadia Rahman"
+                src="/doctor_profile_image.jpeg"
+                alt={t("imageAlt")}
                 className="w-full h-[400px] sm:h-[480px] lg:h-[520px] object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
               {/* Subtle inner shadow/gradient overlay */}
@@ -51,32 +55,35 @@ export default function DoctorProfile() {
             <div className="absolute -top-4 -left-4 w-24 h-24 bg-primary-brand/10 dark:bg-primary-brand/5 rounded-2xl -z-10" />
           </div>
 
-          {/* Content Section - Now spans 7 columns out of 12 */}
-          <div className="order-1 lg:order-2 lg:col-span-7">
-            <div className="mb-10">
+          {/* Content Section - Spans 7 columns. Naturally flows after image on mobile */}
+          <div className="lg:col-span-7">
+            <div className="mb-8">
               <SectionHeader
-                label="Meet Our Lead Dentist"
-                title="Dr. Nadia Rahman"
-                subtitle="With a passion for painless dentistry and a keen eye for aesthetics, Dr. Rahman is dedicated to providing personalized care. Her philosophy bridges state-of-the-art dental technology with a warm, empathetic approach to ensure every patient feels completely at home."
+                label={t("header.label")}
+                title={t("header.title")}
+                subtitle={t("header.subtitle")}
                 centered={false}
               />
             </div>
 
-            {/* Credentials List */}
-            <div className="space-y-6 mb-10">
-              {credentials.map((item) => {
+            {/* Credentials Grid - Updated to horizontal layout to reduce height */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+              {credentialsConfig.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="flex gap-4 group">
-                    <div className="w-12 h-12 bg-slate-50 dark:bg-slate-800/50 group-hover:bg-teal-50 dark:group-hover:bg-teal-900/30 transition-colors rounded-2xl flex items-center justify-center flex-shrink-0 mt-0.5 border border-slate-100 dark:border-slate-800 group-hover:border-teal-100 dark:group-hover:border-teal-800">
-                      <Icon className="w-5 h-5 text-primary-brand transition-colors" />
+                  <div
+                    key={item.id}
+                    className="flex flex-row items-center gap-4 group p-4 bg-background rounded-2xl border border-surface-glass shadow-sm hover:shadow-md transition-all hover:border-hover"
+                  >
+                    <div className="w-12 h-12 bg-background1 group-hover:bg-teal-50 dark:group-hover:bg-teal-900/30 transition-colors rounded-xl flex items-center justify-center flex-shrink-0 border border-slate-100 dark:border-slate-800 group-hover:border-teal-100 dark:group-hover:border-teal-800">
+                      <Icon className="w-6 h-6 text-primary-brand transition-colors" />
                     </div>
-                    <div>
-                      <p className="font-semibold text-slate-800 dark:text-white text-base mb-1">
-                        {item.title}
+                    <div className="flex-1">
+                      <p className="font-bold text-foreground text-base lg:text-base mb-0.5 leading-snug">
+                        {t(`credentials.${item.id}.title`)}
                       </p>
-                      <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
-                        {item.desc}
+                      <p className="text-foreground-subtle text-sm sm:text-sm font-medium leading-relaxed">
+                        {t(`credentials.${item.id}.desc`)}
                       </p>
                     </div>
                   </div>

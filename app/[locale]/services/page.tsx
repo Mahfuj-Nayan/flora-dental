@@ -11,7 +11,7 @@ import DetailedServices from "@/components/services/DetailedServices";
 export const metadata: Metadata = {
   title: "Services — Our Dental Treatments & Technology",
   description:
-    "BrightSmile Dental offers general dentistry, cosmetic dentistry, orthodontics, implants, and more — led by Dr. Nadia Rahman, FCPS.",
+    "Flora Advanced Dental offers general dentistry, cosmetic dentistry, orthodontics, implants, and more — led by Dr. Nadia Rahman, FCPS.",
 };
 
 export default function ServicesPage() {

@@ -28,9 +28,11 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    // Defer setting mounted to avoid synchronous setState inside effect
     const id = window.setTimeout(() => setMounted(true), 0);
     const handleScroll = () => setScrolled(window.scrollY > 20);
+
+    handleScroll();
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.clearTimeout(id);
@@ -39,7 +41,6 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    // Close mobile menu on route change (defer to avoid synchronous setState in effect)
     const id = window.setTimeout(() => setMobileOpen(false), 0);
     return () => window.clearTimeout(id);
   }, [pathname]);
@@ -55,31 +56,28 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-18 py-4">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 bg-gradient-to-br from-cyan-500 to-cyan-700 rounded-xl flex items-center justify-center shadow-glow group-hover:shadow-glow-lg transition-shadow duration-300">
-                <Stethoscope className="w-5 h-5 text-white" />
+            {/* Logo - Adjusted text sizes to be responsive */}
+            <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+              <div className="w-8 h-8 md:w-9 md:h-9 bg-gradient-to-br from-cyan-500 to-cyan-700 rounded-xl flex items-center justify-center shadow-glow group-hover:shadow-glow-lg transition-shadow duration-300 shrink-0">
+                <Stethoscope className="w-4 h-4 md:w-5 md:h-5 text-white" />
               </div>
-              <div className="leading-tight">
-                <p
-                  className="font-display text-lg font-bold text-foreground leading-none"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
+              <div className="flex flex-col justify-center">
+                <p className="font-display text-sm md:text-lg font-bold text-foreground-subtle leading-none uppercase tracking-wider">
                   {t("brand.title")}
                 </p>
-                <p className="text-[10px] font-medium tracking-widest text-primary-brand uppercase">
+                <p className="text-[9px] md:text-[11px] font-medium tracking-widest text-primary-brand uppercase mt-0.5">
                   {t("brand.subtitle")}
                 </p>
               </div>
             </Link>
 
             {/* Desktop Nav Links */}
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden md:flex items-center gap-4 lg:gap-6">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`nav-link text-[15px] transition-colors duration-200 pb-0.5 ${
+                  className={`nav-link text-sm lg:text-base transition-colors duration-200 pb-0.5 ${
                     pathname === link.href
                       ? "text-primary-brand active"
                       : "text-muted-foreground hover:text-primary-brand"
@@ -91,7 +89,7 @@ export default function Navbar() {
             </div>
 
             {/* Right Side Actions */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               {/* Language Switcher */}
               <LanguageSwitcher />
 
@@ -124,7 +122,7 @@ export default function Navbar() {
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="md:hidden p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary-brand hover:text-white transition-all duration-200"
+                className="md:hidden p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary-brand hover:text-white transition-all duration-200 ml-1"
                 aria-label={t("accessibility.toggleMenu")}
               >
                 {mobileOpen ? (
@@ -157,9 +155,10 @@ export default function Navbar() {
                 {t(`navLinks.${link.translationKey}`)}
               </Link>
             ))}
+            {/* Mobile CTA Button - Converted to explicit Tailwind classes for guaranteed rendering */}
             <Link
               href="/contact"
-              className="btn-primary mt-2 justify-center text-sm"
+              className="mt-2 flex w-full items-center justify-center rounded-xl bg-primary-brand px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-600 dark:hover:bg-teal-500"
             >
               {t("buttons.bookAppointment")}
             </Link>

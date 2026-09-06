@@ -45,7 +45,7 @@
       "saturdayTime": "9:00 AM – 6:00 PM"
     },
     "bottomBar": {
-      "copyright": "© {year} Flora Advance Dental. All rights reserved.",
+      "copyright": "© {year} Flora Advanced Dental. All rights reserved.",
       "craftedWith": "Crafted by MINayan"
     },
     "social": {
@@ -107,6 +107,32 @@
         "hours": "9:00 AM – 8:00 PM"
       }
     },
+    "DoctorProfile": {
+      "header": {
+        "label": "Meet Our Specialist",
+        "title": "Dr. Atia Shahnaz",
+        "subtitle": "An experienced specialist dedicated to advanced dental treatments, aesthetic dentistry, and comprehensive patient care."
+      },
+      "imageAlt": "Portrait of Dr. Atia Shahnaz",
+      "credentials": {
+        "edu": {
+          "title": "BDS (Dhaka), PGT (OMFS)",
+          "desc": "Dhaka Dental College & Hospital"
+        },
+        "training": {
+          "title": "Advanced Training",
+          "desc": "Aesthetic Dentistry & Advanced Endodontics"
+        },
+        "consultant": {
+          "title": "Consultant",
+          "desc": "City Medical College & Hospital, Gazipur"
+        },
+        "reg": {
+          "title": "BMDC Reg. No: 12338",
+          "desc": "Bangladesh Medical & Dental Council"
+        }
+      }
+    },
     "Location": {
       "header": {
         "label": "Find Us",
@@ -122,42 +148,62 @@
         }
       },
       "getDirections": "Get Directions",
-      "mapTitle": "Flora Advance Dental Location"
+      "mapTitle": "Flora Advanced Dental Location"
     },
     "ServicesSection": {
       "header": {
         "label": "Our Services",
         "title": "Comprehensive Dental Care",
-        "subtitle": "From routine checkups to advanced procedures, explore the specialized treatments we offer to keep your smile healthy."
+        "subtitle": "Discover our wide range of professional dental treatments designed for your comfort."
       },
-      "services": {
-        "extraction": {
-          "title": "Tooth Extraction",
-          "description": "Painless and safe removal of problematic or wisdom teeth, ensuring a comfortable experience and rapid recovery with our advanced, localized numbing techniques."
+      "exploreAll": "Explore All Services",
+      "items": {
+        "consultation-diagnostics": {
+          "title": "Consultation & Digital X-Ray Diagnostics",
+          "imageAlt": "Dental consultation and oral examination",
+          "description": "A thorough clinical oral examination is the foundation of effective, long-term dental care. Using advanced periapical digital X-rays and intraoral imaging, our dental specialists carefully inspect your teeth, root canals, and underlying jawbone structures. We identify hidden cavity risks, early gum inflammation, and structural misalignments early, allowing us to map out a completely personalized, comfortable, and highly accurate treatment plan."
         },
-        "rootCanal": {
-          "title": "Root Canal Therapy",
-          "description": "Expert endodontic treatment designed to save severely infected teeth, utilizing state-of-the-art microscopic technology to ensure precision and long-lasting relief."
+        "scaling-polishing": {
+          "title": "Scaling, Polishing & Deep Curettage",
+          "imageAlt": "Dental scaling and teeth polishing procedure",
+          "description": "Over time, persistent bacterial plaque and hardened tartar build up around the gumline in areas regular brushing cannot reach. Our gentle ultrasonic scaling and stain polishing procedure removes stubborn discoloration while restoring your teeth's natural smoothness and clean feel. For patients with deeper subgingival buildup, targeted deep curettage eliminates infection, halts periodontal disease progression, and restores firm, healthy gum tissue."
         },
-        "implants": {
-          "title": "Dental Implants",
-          "description": "Permanent, natural-looking replacements for missing teeth. Our custom-milled implants fully restore your confident smile, jawbone health, and chewing functionality."
+        "root-canal-treatment": {
+          "title": "Precision Root Canal Treatment (RCT)",
+          "imageAlt": "Endodontic root canal therapy procedure",
+          "description": "Preserve your natural teeth and alleviate acute dental pain with modern, highly effective root canal therapy. Utilizing high-precision rotary Endomotor technology alongside delicate manual instrumentation, infected root pulp is thoroughly cleaned, disinfected, and sealed. We perform primary RCT, complex re-root canal treatments, post & core structural reinforcements, and protective endo buildups to completely restore badly decayed or damaged teeth to full strength."
         },
-        "whitening": {
-          "title": "Teeth Whitening",
-          "description": "Professional grade whitening treatments for a significantly brighter, more radiant smile. See deeply visible, stain-free results in just one short visit to our clinic."
+        "fillings-gap-closure": {
+          "title": "Laser Composite Fillings & Diastema Gap Closure",
+          "imageAlt": "Laser tooth filling and aesthetic restoration",
+          "description": "Repair tooth decay and close unsightly gaps with seamless, tooth-colored aesthetic restorations that match your natural enamel. We offer high-strength Glass Ionomer (G.I.) fillings, laser-cured composite restorations for deep cavity protection, and specialized cosmetic diastema closures. By closing front teeth gaps using advanced light-cured composite materials, we deliver an immediate, flawless smile makeover without the need for lengthy orthodontic braces."
         },
-        "cleaning": {
-          "title": "General Cleaning",
-          "description": "Comprehensive oral hygiene, professional plaque and tartar removal, and tailored preventative care instructions to maintain your perfect dental health year-round."
+        "crowns-bridges-zirconia": {
+          "title": "Zirconia & Aesthetic Dental Crowns",
+          "imageAlt": "Metal-free Zirconia dental crown placement",
+          "description": "Protect heavily decayed, fractured, or root-canal-treated teeth with medical-grade aesthetic dental crowns engineered for lifelong durability. We specialize in 100% metal-free Zirconia crowns and premium full-porcelain restorations. Crafted with exceptional precision, these crowns offer superior biocompatibility, maximum chewing resistance, and a natural optical translucency that blends seamlessly with your surrounding natural teeth."
+        },
+        "extractions-oral-surgery": {
+          "title": "Painless Extraction & Surgical Wisdom Tooth Removal",
+          "imageAlt": "Painless tooth extraction and oral surgery",
+          "description": "When a tooth is severely fractured, unsalvageable, or compromised by infection, safe removal prevents serious complications from spreading. We perform gentle, completely painless extractions for both front and back teeth under local anesthesia. For painful, impacted, or misaligned wisdom teeth, our experienced surgeons carry out precise minor oral surgery to carefully remove the tooth, minimize tissue trauma, and ensure rapid post-operative healing."
+        },
+        "pediatric-dentistry": {
+          "title": "Pediatric Dentistry & Children's Care",
+          "imageAlt": "Gentle pediatric dental care for young children",
+          "description": "Fostering positive, anxiety-free dental visits for young children through compassionate, specialized pediatric care. Our treatments include painless primary milk tooth extractions, space maintainers to guide healthy permanent tooth eruption, and protective fissure sealants to prevent early cavities. We also perform gentle pediatric pulpotomy and pulpectomy treatments for infected baby teeth, along with safe abscess drainage to maintain your child's overall oral health."
+        },
+        "orthodontics-whitening-guards": {
+          "title": "Braces, Teeth Whitening & Custom Night Guards",
+          "imageAlt": "Orthodontic braces and professional teeth whitening",
+          "description": "Enhance, align, and protect your smile with our comprehensive suite of advanced aesthetic and preventive dental solutions. We provide tailored orthodontic metal braces treatments to correct misaligned teeth and bite issues, professional teeth whitening for instant shade brightening, custom-molded night guards to prevent nocturnal teeth grinding (bruxism), and high-quality removable dentures designed to replace missing teeth and restore comfortable chewing ability."
         }
-      },
-      "exploreAll": "Explore all treatments"
+      }
     },
     "WhyChooseUs": {
       "header": {
         "label": "Why Choose Us",
-        "title": "Experience the BrightSmile Difference",
+        "title": "Experience the Difference",
         "subtitle": "We combine world-class dental expertise with a patient-first approach to ensure your comfort, health, and confidence."
       },
       "features": {
@@ -310,7 +356,7 @@
     "Process": {
       "header": {
         "label": "Our Process",
-        "title": "Your Journey to a Flora Advanced Dental",
+        "title": "Your Journey to a Flora Advancedd Dental",
         "subtitle": "We've designed every step to be transparent, comfortable, and centred around you."
       },
       "items": {

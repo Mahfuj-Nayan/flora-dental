@@ -27,11 +27,11 @@ const notoSerifBengali = Noto_Serif_Bengali({
 
 export const metadata: Metadata = {
   title: {
-    default: "BrightSmile Dental — Where Every Smile Tells a Story",
-    template: "%s | BrightSmile Dental",
+    default: "Flora Advanced Dental — Where Every Smile Tells a Story",
+    template: "%s | Flora Advanced Dental",
   },
   description:
-    "BrightSmile Dental offers world-class dental care in Uttara, Dhaka. Led by Dr. Nadia Rahman — specialist in cosmetic dentistry, orthodontics, implants, and more.",
+    "Flora Advanced Dental offers world-class dental care in Uttara, Dhaka. Led by Dr. Nadia Rahman — specialist in cosmetic dentistry, orthodontics, implants, and more.",
   keywords: [
     "dental clinic dhaka",
     "dentist uttara",
