@@ -16,7 +16,7 @@ const fs = require("fs");
 const path = require("path");
 
 const projectRoot = path.join(__dirname, "../");
-const outputFile = path.join(__dirname, "ylsoul-admin-frontend.txt");
+const outputFile = path.join(__dirname, "flora-dental.txt");
 
 // Include these file extensions
 const allowedExtensions = [

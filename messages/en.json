@@ -332,5 +332,13 @@
         }
       }
     }
+  },
+
+  "Chat": {
+    "title": "Flora AI Assistant",
+    "subtitle": "Ask about treatments, prices, or booking",
+    "placeholder": "Type your message here...",
+    "send": "Send",
+    "greeting": "Hello! I am Flora AI. How can I help you with your smile today?"
   }
 }

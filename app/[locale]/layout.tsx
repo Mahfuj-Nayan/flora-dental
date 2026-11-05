@@ -12,6 +12,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import FloraAIWidget from "@/components/chat/FloraAIWidget";
 
 // 1. Initialize fonts
 const inter = Inter({
@@ -81,6 +82,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
+            <FloraAIWidget />
             <ScrollToTop />
           </ThemeProvider>
         </NextIntlClientProvider>
